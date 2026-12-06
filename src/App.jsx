@@ -72,7 +72,7 @@ function confetti(canvas) {
   if (!x) return
   canvas.width = innerWidth
   canvas.height = innerHeight
-  const cols = ['#1F3A5F', '#E2702A', '#F0B23A', '#2F6B4F', '#2E6DA4']
+  const cols = ['#8B1C1C', '#E2702A', '#F0B23A', '#2F6B4F', '#2E6DA4']
   const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - 0.5) * 12, vy: Math.random() * -12 - 2, s: Math.random() * 6 + 4, c: cols[(Math.random() * 5) | 0], r: Math.random() * 6 }))
   let t = 0
   ;(function f() {

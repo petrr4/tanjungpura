@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { GEO, ECO_GEO } from './geo.js'
+import { ROUTE_GEO } from './routegeo.js'
 
 export default function MapView({ stops, visited, nx, sheetIdx, filter, onSelect, onClose, onEco }) {
   const el = useRef(null)
@@ -18,7 +19,7 @@ export default function MapView({ stops, visited, nx, sheetIdx, filter, onSelect
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m)
-    L.polyline(pts, { color: '#E2702A', weight: 5, className: 'rt', interactive: false }).addTo(m)
+  L.polyline(ROUTE_GEO, { color: '#E2702A', weight: 5, className: 'rt', interactive: false }).addTo(m)
     layer.current = L.layerGroup().addTo(m)
     m.on('click', () => cb.current.onClose())
     map.current = m
