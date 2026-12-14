@@ -4,7 +4,7 @@ export const D = {
   {
    "id": "titik-1",
    "no": "1",
-   "name": "Masjid Azizi & Makam Kesultanan",
+   "name": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat",
    "kind": "H",
    "pos": [
     55.13,
@@ -19,31 +19,29 @@ export const D = {
     "media/titik-1-3.jpg"
    ],
    "vids": [],
-   "cap": "Masjid Azizi dan Komplek Makam Kesultanan Langkat (survei 3 Okt 2026)",
+   "cap": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Masjid kebesaran Kesultanan Langkat, dibangun pada masa Sultan Abdul Aziz, ketika Tanjung Pura berkembang pesat sebagai pusat keagamaan, pemerintahan, dan pendidikan.",
-    "Di kompleksnya terdapat Makam Kesultanan Langkat, termasuk makam Pahlawan Nasional Tengku Amir Hamzah yang direvitalisasi pada 2021.",
-    "Bahan bangunan masjid dahulu didatangkan melalui Sungai Batang Serangan, jalur logistik kesultanan."
+    "Pembangunan Masjid Azizi dirintis pada 1899 pada masa Sultan Musa dan diselesaikan serta diresmikan pada 13 Juni 1902 pada masa Sultan Abdul Aziz. Perancang bangunannya tercatat bernama G.D. Langereis.",
+    "Bahan bangunan didatangkan dari Singapura dan Malaysia melalui jalur Sungai Batang Serangan.",
+    "Kompleks masjid mencakup Makam Kesultanan Langkat. Di area makam tersebut terdapat makam Tengku Amir Hamzah, penyair Pujangga Baru dan Pahlawan Nasional."
    ],
-   "status": "Cagar budaya (SK 2010), inti Kawasan Cagar Budaya. Makam: Situs Cagar Budaya, SK Bupati Langkat No. 430-06/K/2023.",
-   "sekitar": "Pedagang kecil ramai di halaman masjid pada sore hari. Pengelolaan sampah dari aktivitas ini menjadi perhatian kawasan.",
+   "status": "Masjid Azizi ditetapkan sebagai cagar budaya peringkat nasional melalui SK PM.01/PW.007/MKP/2010 tanggal 8 Januari 2010. Makam Kesultanan ditetapkan sebagai Situs Cagar Budaya melalui SK Bupati Langkat No. 430-06.a/K/2023.",
    "maps": "https://www.google.com/maps/search/?api=1&query=Masjid+Azizi+Tanjung+Pura",
    "approx": false,
    "icon": "🕌",
-   "say": "Selamat datang di Masjid Azizi! Masjid kebesaran Kesultanan Langkat ini dibangun pada masa Sultan Abdul Aziz. Di sebelahnya ada Makam Kesultanan, termasuk makam Pahlawan Nasional Tengku Amir Hamzah.",
+   "say": "Pembangunan Masjid Azizi dimulai pada 1899 dan diresmikan pada 13 Juni 1902. Kompleksnya mencakup Makam Kesultanan Langkat, termasuk makam Pahlawan Nasional Tengku Amir Hamzah.",
    "env": [
     "🟡",
-    "Perlu perhatian",
-    "Sampah dari aktivitas pedagang sore di halaman masjid perlu dikelola dan dipilah."
    ],
-   "local": "Pedagang kecil di halaman Masjid Azizi, ramai sore hari: makanan ringan dan minuman.",
-   "tip": "Bawa botol minum sendiri supaya tidak menambah sampah plastik.",
+   "local": "Pada sore hari, pedagang di sekitar halaman Masjid Azizi menjual makanan ringan dan minuman.",
+   "tip": "Pengunjung dapat menggunakan botol minum isi ulang selama kegiatan kunjungan.",
    "eco_node": true
   },
   {
    "id": "titik-2",
    "no": "2",
-   "name": "Madrasah Jam'iyah Mahmudiyah",
+   "name": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah",
    "kind": "H",
    "pos": [
     52.8,
@@ -56,20 +54,21 @@ export const D = {
     "media/titik-2-1.jpg"
    ],
    "vids": [],
-   "cap": "Gerbang Yayasan Jam'iyah Mahmudiyah (survei 3 Okt 2026)",
+   "cap": "Gerbang Yayasan Jam'iyah Mahmudiyah",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Kesultanan Langkat mengembangkan pendidikan Islam melalui Madrasah Aziziah (1914) dan Madrasah Mahmudiyah (1921), memperkuat peran Tanjung Pura sebagai pusat pendidikan.",
-    "Tradisi pendidikan Jam'iyah Mahmudiyah masih hidup hingga kini dan menjadi salah satu nilai tak benda kawasan."
+    "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah merupakan bagian dari kawasan pendidikan Islam di Tanjung Pura.",
+    "Catatan SIGARDA Sumatera Utara menyebut lembaga ini masih digunakan sebagai sekolah."
    ],
-   "status": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah ditetapkan sebagai cagar budaya provinsi (Kepgub Sumut 2025).",
+   "status": "Ditetapkan sebagai bangunan cagar budaya tingkat provinsi melalui Keputusan Gubernur Sumatera Utara Nomor 188.44/54/KPTS/2025.",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=Jam'iyah+Mahmudiyah+Tanjung+Pura",
    "approx": false,
    "icon": "📖",
-   "say": "Ini Madrasah Jam'iyah Mahmudiyah. Sejak 1921 Tanjung Pura dikenal sebagai pusat pendidikan Islam, dan tradisinya masih hidup sampai sekarang.",
+   "say": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah merupakan bagian dari kawasan pendidikan Islam di Tanjung Pura dan masih digunakan sebagai sekolah.",
    "env": null,
    "local": null,
-   "tip": "Buang sampah di tempatnya, dan pilah organik dan anorganik bila tersedia.",
+   "tip": "Tempatkan sampah pada fasilitas yang tersedia. Lakukan pemilahan apabila fasilitas pemilahan disediakan.",
    "eco_node": false
   },
   {
@@ -89,29 +88,28 @@ export const D = {
    ],
    "vids": [],
    "cap": "Bekas Kolam Raja dari udara (drone, 3 Okt 2026)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Pada 1862 Sultan Musa memindahkan pusat pemerintahan ke Kampung Dalam, Tanjung Pura. Pembangunan istana awal dan Kolam Kesultanan menandai terbentuknya pusat pemerintahan yang baru.",
-    "Kini kolamnya sudah tidak ada; bekas lokasinya berupa lahan terbuka berpagar."
+    "Sultan Musa memindahkan pusat pemerintahan dari Gebang ke Kampung Dalam, Tanjung Pura, pada 1862. Kolam Kesultanan dibangun pada masa pemerintahannya sebagai tempat mandi dan rekreasi keluarga kesultanan.",
+    "Kolam tersebut berada di depan istana pertama Sultan Musa dan kemudian diperluas pada masa Sultan Abdul Aziz.",
    ],
-   "status": "Elemen air bersejarah, belum berstatus cagar budaya.",
+   "status": "Elemen kawasan bersejarah; status penetapan cagar budaya tersendiri tidak tercantum pada sumber yang dirujuk.",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89015,98.42335",
    "approx": true,
    "icon": "💧",
-   "say": "Kolam Raja menandai awal pusat pemerintahan di Tanjung Pura, ketika Sultan Musa memindahkan pusat kesultanan ke sini pada 1862. Kini kolamnya sudah tidak ada, tinggal lahan terbuka.",
+   "say": "Kolam Kesultanan dibangun pada masa Sultan Musa sebagai tempat mandi dan rekreasi keluarga kesultanan. Kolam itu kemudian diperluas pada masa Sultan Abdul Aziz. Bekas lokasinya kini berupa lahan terbuka berpagar.",
    "env": [
     "🟡",
-    "Perlu perhatian",
-    "Dari foto drone terlihat sampah menumpuk di sisi pagar lahan bekas kolam."
    ],
    "local": null,
-   "tip": "Jalan kaki atau naik becak motor lebih ramah lingkungan daripada mobil pribadi.",
+   "tip": "Rute ini dapat ditempuh dengan berjalan kaki atau menggunakan becak motor.",
    "eco_node": false
   },
   {
    "id": "titik-4",
    "no": "4",
-   "name": "Rmh. Datuk OK. M. Nurdin",
+   "name": "Rumah Datuk O.K. M. Nurdin",
    "kind": "H",
    "pos": [
     33.44,
@@ -125,26 +123,26 @@ export const D = {
    ],
    "vids": [],
    "cap": "Rumah Datuk O.K. M. Nurdin (dokumentasi tim)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Salah satu rumah lama yang tercatat sebagai aset pusaka kawasan Tanjung Pura.",
-    "Rumah kayu dengan jendela krepyak dan lubang angin berukir ini masih berdiri, namun kondisinya memerlukan perhatian pelestarian.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "Rumah ini tercatat sebagai salah satu bangunan lama dalam inventaris aset pusaka kawasan Tanjung Pura.",
+    "Rumah kayu ini memiliki jendela krepyak dan lubang angin berukir.",
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89233,98.42210",
    "approx": true,
    "icon": "🏠",
-   "say": "Ini Rumah Datuk O.K. M. Nurdin, rumah kayu lama dengan jendela krepyak dan lubang angin berukir. Rumah ini masih berdiri dan perlu dijaga. Ceritanya sedang kami lengkapi.",
+   "say": "Rumah Datuk O.K. M. Nurdin merupakan bangunan kayu dengan jendela krepyak dan lubang angin berukir. Informasi mengenai riwayat bangunan ini masih dalam proses pendataan.",
    "env": null,
    "local": null,
-   "tip": "Jaga bangunan pusaka: jangan mencoret, menempel, atau memanjat.",
+   "tip": "Hindari tindakan yang dapat merusak bagian fisik bangunan pusaka, termasuk mencoret atau memanjat.",
    "eco_node": false
   },
   {
    "id": "titik-5",
    "no": "5",
-   "name": "Rmh. Pengawal Istana",
+   "name": "Rumah Pengawal Istana",
    "kind": "H",
    "pos": [
     36.06,
@@ -158,26 +156,26 @@ export const D = {
    ],
    "vids": [],
    "cap": "Rumah Pengawal Istana dari udara (drone, 3 Okt 2026)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Rumah Pengawal Istana menandai keberadaan kompleks istana kesultanan di sekitarnya.",
-    "Rumah panggung kayunya masih berdiri, namun sebagian atapnya sudah rusak.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "Rumah Pengawal Istana berada di kawasan yang tercatat sebagai bagian dari lingkungan kompleks istana Kesultanan Langkat.",
+    "Rumah panggung kayu tersebut masih berdiri.",
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89271,98.42233",
    "approx": true,
    "icon": "🛡️",
-   "say": "Rumah Pengawal Istana menandakan bahwa dulu kompleks istana berada di sekitar sini. Rumah panggung kayunya masih berdiri, tapi atapnya mulai rusak.",
+   "say": "Rumah Pengawal Istana berada di kawasan kompleks istana Kesultanan Langkat. Bangunan panggung kayu tersebut masih berdiri. ",
    "env": null,
    "local": null,
-   "tip": "Saat hujan, hati-hati genangan; kawasan ini rendah dan dekat sungai.",
+   "tip": "Perhatikan kondisi permukaan jalan dan genangan ketika hujan.",
    "eco_node": false
   },
   {
    "id": "titik-6",
    "no": "6",
-   "name": "Rmh. Kepala Pengawal Istana",
+   "name": "Rumah Kepala Pengawal Istana",
    "kind": "H",
    "pos": [
     41.65,
@@ -190,24 +188,21 @@ export const D = {
     "media/rumah_kp_pengawal.jpg"
    ],
    "vids": [],
-   "cap": "Rumah Kepala Pengawal Istana (survei 3 Okt 2026)",
+   "cap": "Rumah Kepala Pengawal Istana",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Rumah dua lantai berdinding kayu gelap di atas kolong kuning dengan tangga kembar, bagian dari jejak kompleks istana kesultanan.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "Bangunan ini memiliki dua lantai, dinding kayu berwarna gelap, kolong berwarna kuning, dan dua tangga. Lokasinya berada di kawasan kompleks istana Kesultanan Langkat.",
    ],
    "status": "",
-   "sekitar": "Halaman rumah tergenang saat survei; drainase menjadi isu lingkungan di titik ini.",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89252,98.42278",
    "approx": true,
    "icon": "🏚️",
-   "say": "Ini Rumah Kepala Pengawal Istana, rumah dua lantai dengan tangga kembar. Waktu survei, halamannya sampai tergenang banjir.",
+   "say": "Rumah Kepala Pengawal Istana merupakan bangunan dua lantai dengan dinding kayu gelap, kolong berwarna kuning, dan dua tangga. ",
    "env": [
     "🔴",
-    "Rawan genangan",
-    "Halaman rumah tergenang saat survei; drainase di titik ini perlu ditangani."
    ],
    "local": null,
-   "tip": "Belanja di usaha lokal membantu ekonomi warga sekitar.",
+   "tip": "",
    "eco_node": false
   },
   {
@@ -227,19 +222,20 @@ export const D = {
     "media/drone_ruko.jpg"
    ],
    "vids": [],
-   "cap": "Koridor ruko lama, dari jalan dan dari udara (survei 3 Okt 2026)",
+   "cap": "Koridor ruko lama, dari jalan dan dari udara",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Deretan ruko lama Pecinan, sekitar 200 unit, yang menjadi wajah kota lama sekaligus pusat aktivitas ekonomi masyarakat."
+    "Koridor Pecinan memiliki sekitar 200 unit ruko lama. Bangunan-bangunan tersebut digunakan untuk kegiatan perdagangan dan usaha masyarakat."
    ],
    "status": "Belum berstatus cagar budaya.",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89582,98.42167",
    "approx": true,
    "icon": "🏪",
-   "say": "Sekarang kita di koridor ruko lama Pecinan. Ada sekitar 200 ruko yang menjadi wajah kota lama Tanjung Pura. Geser fotonya untuk melihat dari udara!",
+   "say": "Koridor Pecinan memiliki sekitar 200 unit ruko lama yang digunakan untuk kegiatan perdagangan dan usaha masyarakat. Dokumentasi foto berikut menampilkan kondisi koridor dari permukaan jalan dan udara.",
    "env": null,
-   "local": "Deretan ruko lama berisi toko dan usaha keluarga; cocok untuk mencari oleh-oleh dan kuliner.",
-   "tip": "Minta jajanan dibungkus daun atau wadah sendiri, kurangi plastik.",
+   "local": "Deretan ruko lama di Koridor Pecinan mencakup toko dan usaha keluarga.",
+   "tip": "Pengunjung dapat menggunakan wadah pribadi saat membeli makanan di sekitar rute.",
    "eco_node": false
   },
   {
@@ -259,19 +255,19 @@ export const D = {
    ],
    "vids": [],
    "cap": "Klenteng dari udara (drone, 3 Okt 2026)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Klenteng di Koridor Pecinan, bagian dari keragaman budaya kawasan. Deretan lampion merah terlihat di sepanjang dindingnya.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "Klenteng ini terletak di Koridor Pecinan. ",
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89917,98.42068",
    "approx": true,
    "icon": "🏮",
-   "say": "Ini klenteng di Koridor Pecinan, tanda keragaman budaya Tanjung Pura. Lihat deretan lampion merahnya!",
+   "say": "Klenteng ini terletak di Koridor Pecinan. ",
    "env": null,
    "local": null,
-   "tip": "Bawa botol minum sendiri supaya tidak menambah sampah plastik.",
+   "tip": "Pengunjung dapat menggunakan botol minum isi ulang selama kegiatan kunjungan.",
    "eco_node": false
   },
   {
@@ -291,19 +287,19 @@ export const D = {
    ],
    "vids": [],
    "cap": "SMPN 1 Tanjung Pura dari udara (drone, 3 Okt 2026)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan, bagian dari tradisi Tanjung Pura sebagai kota pendidikan.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Informasi mengenai riwayat bangunan sekolah ini masih dilengkapi.",
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=SMP+Negeri+1+Tanjung+Pura",
    "approx": false,
    "icon": "🏫",
-   "say": "SMPN 1 Tanjung Pura juga tercatat sebagai aset pusaka. Lihat dari udara, bangunannya mengelilingi halaman tengah. Tanjung Pura memang dikenal sebagai kota pendidikan.",
+   "say": "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Dokumentasi udara memperlihatkan bangunan sekolah yang mengelilingi halaman tengah.",
    "env": null,
    "local": null,
-   "tip": "Buang sampah di tempatnya, dan pilah organik dan anorganik bila tersedia.",
+   "tip": "Tempatkan sampah pada fasilitas yang tersedia. Lakukan pemilahan apabila fasilitas pemilahan disediakan.",
    "eco_node": false
   },
   {
@@ -323,25 +319,25 @@ export const D = {
    ],
    "vids": [],
    "cap": "RS Umum Tanjung Pura dari udara (drone, 3 Okt 2026)",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "RS Umum Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Dari udara terlihat tata massa bangunan dengan taman dalam yang simetris.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=RSUD+Tanjung+Pura",
    "approx": false,
    "icon": "🏥",
-   "say": "RS Umum Tanjung Pura juga tercatat sebagai aset pusaka kawasan. Dari udara, taman dalamnya tampak simetris. Setelah ini kita kembali ke selatan.",
+   "say": "RS Umum Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Dokumentasi udara memperlihatkan tata massa bangunan dan taman dalam. Rute selanjutnya mengarah ke bagian selatan kawasan.",
    "env": null,
    "local": null,
-   "tip": "Jalan kaki atau naik becak motor lebih ramah lingkungan daripada mobil pribadi.",
+   "tip": "Rute ini dapat ditempuh dengan berjalan kaki atau menggunakan becak motor.",
    "eco_node": false
   },
   {
    "id": "titik-11",
    "no": "11",
-   "name": "Rmh. Tengku Amir Hamzah",
+   "name": "Rumah Tengku Amir Hamzah",
    "kind": "H",
    "pos": [
     76.24,
@@ -354,27 +350,27 @@ export const D = {
     "media/rumah_amir_hamzah.jpg"
    ],
    "vids": [],
-   "cap": "Rumah Tengku Amir Hamzah (survei 3 Okt 2026)",
+   "cap": "Rumah Tengku Amir Hamzah",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Tengku Amir Hamzah, penyair Pujangga Baru dan Pahlawan Nasional, lahir di Tanjung Pura. Makamnya berada di kompleks Masjid Azizi.",
+    "Tengku Amir Hamzah merupakan penyair Pujangga Baru dan Pahlawan Nasional yang lahir di Tanjung Pura. Makamnya berada di kompleks Masjid Azizi.",
     "Rumahnya berupa bangunan dua lantai bergaya kolonial dengan jendela krepyak hijau toska dan kolong beratap lengkung.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89531,98.42578",
    "approx": true,
    "icon": "✍️",
-   "say": "Ini rumah Tengku Amir Hamzah, penyair Pujangga Baru dan Pahlawan Nasional dari Tanjung Pura. Perhatikan jendela krepyak hijau tosca dan kolong lengkungnya!",
+   "say": "Rumah ini dikaitkan dengan Tengku Amir Hamzah, penyair Pujangga Baru dan Pahlawan Nasional yang lahir di Tanjung Pura. Bangunan ini memiliki jendela krepyak berwarna hijau toska dan kolong beratap lengkung.",
    "env": null,
    "local": null,
-   "tip": "Jaga bangunan pusaka: jangan mencoret, menempel, atau memanjat.",
+   "tip": "Hindari tindakan yang dapat merusak bagian fisik bangunan pusaka, termasuk mencoret atau memanjat.",
    "eco_node": false
   },
   {
    "id": "titik-12",
    "no": "12",
-   "name": "Rmh. Datuk Amar Setia Diraja",
+   "name": "Rumah Datuk Amar Setia Diraja",
    "kind": "H",
    "pos": [
     74.49,
@@ -386,25 +382,25 @@ export const D = {
    "imgs": [],
    "vids": [],
    "cap": "",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Salah satu rumah lama yang tercatat sebagai aset pusaka kawasan Tanjung Pura.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
+    "Rumah ini tercatat sebagai salah satu bangunan lama dalam inventaris aset pusaka kawasan Tanjung Pura.",
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89459,98.42559",
    "approx": true,
    "icon": "🏠",
-   "say": "Rumah Datuk Amar Setia Diraja, satu lagi rumah lama yang menjadi bagian pusaka kawasan.",
+   "say": "Rumah Datuk Amar Setia Diraja tercatat sebagai salah satu bangunan lama dalam inventaris pusaka kawasan Tanjung Pura.",
    "env": null,
    "local": null,
-   "tip": "Saat hujan, hati-hati genangan; kawasan ini rendah dan dekat sungai.",
+   "tip": "Perhatikan kondisi permukaan jalan dan genangan ketika hujan.",
    "eco_node": false
   },
   {
    "id": "titik-13",
    "no": "13",
-   "name": "Tapak Istana Darul Aman & Darul Salam",
+   "name": "Tapak Istana Darul Aman dan Darul Salam",
    "kind": "H",
    "pos": [
     76.42,
@@ -418,20 +414,21 @@ export const D = {
     "media/roemah_adab.jpg"
    ],
    "vids": [],
-   "cap": "Arsip Istana Darul Aman, sekitar 1880 (KITLV), dan Roemah Adab Melajoe Langkat di kawasan tapak istana kini (survei 3 Okt 2026)",
+   "cap": "Arsip Istana Darul Aman, sekitar 1880 (KITLV), dan Roemah Adab Melajoe Langkat di kawasan tapak istana kini ",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Sekitar 1880 Sultan Musa membangun Istana Darul Aman. Pada masa Sultan Abdul Aziz dibangun Istana Darul Makmur (1897).",
-    "Revolusi Sosial 1946 menyebabkan hancurnya Istana Kesultanan Langkat. Kini keberadaan istana ditelusuri melalui bekas tapak, sisa peninggalan, dan dokumentasi sejarah."
+    "Kawasan ini mencakup bekas tapak kompleks istana Kesultanan Langkat. Catatan SIGARDA Sumatera Utara menempatkan Rumah Putih di sebelah selatan Masjid Azizi, Darul Aman di sebelah utara, serta Darussalam atau Darul Makmur di sebelah barat laut.",
+    "Bangunan istana mengalami kehancuran dalam peristiwa Revolusi Sosial 1946. Keberadaan kompleks istana saat ini ditelusuri melalui bekas tapak dan dokumentasi sejarah."
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89399,98.42571",
    "approx": true,
    "icon": "👑",
-   "say": "Dulu di sini berdiri Istana Darul Aman, dibangun Sultan Musa sekitar 1880. Istana hancur saat Revolusi Sosial 1946, kini tinggal tapaknya.",
+   "say": "Lokasi ini merupakan bagian dari bekas kompleks istana Kesultanan Langkat, yang mencakup Darul Aman dan Darussalam atau Darul Makmur. Bangunan istana mengalami kehancuran dalam peristiwa Revolusi Sosial 1946.",
    "env": null,
    "local": null,
-   "tip": "Belanja di usaha lokal membantu ekonomi warga sekitar.",
+   "tip": "",
    "eco_node": false
   },
   {
@@ -456,19 +453,21 @@ export const D = {
     }
    ],
    "cap": "Museum Daerah Kabupaten Langkat",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
-    "Gedung Kerapatan dibangun pada masa Sultan Abdul Aziz bersama Masjid Azizi dan Jam'iyah Mahmudiyah. Kini difungsikan sebagai Museum Daerah Kabupaten Langkat.",
-    "Gedung ini menjadi tempat penyimpanan dan interpretasi sejarah Kabupaten Langkat."
+    "Pada masa Kesultanan Langkat, Gedung Kerapatan berfungsi sebagai kantor kerapatan dan pengadilan kesultanan.",
+    "Saat banjir besar melanda Tanjung Pura pada 1973, gedung ini digunakan sementara sebagai pusat kesehatan masyarakat karena fasilitas kesehatan lain terendam.",
+    "Gedung tersebut kemudian digunakan untuk kegiatan pemerintahan Kabupaten Langkat dan sejak 2000 difungsikan sebagai Museum Daerah Kabupaten Langkat."
    ],
-   "status": "Cagar budaya (SK 2010).",
+   "status": "Bangunan bersejarah yang saat ini difungsikan sebagai Museum Daerah Kabupaten Langkat.",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=Museum+Daerah+Langkat+Tanjung+Pura",
    "approx": false,
    "icon": "🏛️",
-   "say": "Gedung Kerapatan dibangun pada masa Sultan Abdul Aziz dan kini menjadi Museum Daerah Kabupaten Langkat. Tonton juga video dronenya!",
+   "say": "Gedung Kerapatan berfungsi sebagai kantor kerapatan dan pengadilan Kesultanan Langkat. Pada 1973, gedung ini digunakan sementara sebagai pusat kesehatan masyarakat saat banjir melanda Tanjung Pura. Sejak 2000, bangunan ini difungsikan sebagai Museum Daerah Kabupaten Langkat.",
    "env": null,
    "local": null,
-   "tip": "Minta jajanan dibungkus daun atau wadah sendiri, kurangi plastik.",
+   "tip": "Pengunjung dapat menggunakan wadah pribadi saat membeli makanan di sekitar rute.",
    "eco_node": false
   },
   {
@@ -486,67 +485,62 @@ export const D = {
    "imgs": [],
    "vids": [],
    "cap": "",
+   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Penjara Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan.",
-    "Informasi sejarah titik ini sedang dilengkapi tim."
    ],
    "status": "",
    "sekitar": "",
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89199,98.42616",
    "approx": true,
    "icon": "🧱",
-   "say": "Penjara Tanjung Pura juga tercatat sebagai aset pusaka kawasan. Ceritanya sedang kami lengkapi. Ini titik terakhir, yuk kembali ke Masjid Azizi!",
+   "say": "Penjara Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Informasi mengenai riwayat bangunan ini masih dalam proses pendataan. Lokasi ini merupakan titik terakhir dalam rute.",
    "env": null,
    "local": null,
-   "tip": "Bawa botol minum sendiri supaya tidak menambah sampah plastik.",
+   "tip": "Pengunjung dapat menggunakan botol minum isi ulang selama kegiatan kunjungan.",
    "eco_node": false
   }
  ],
  "tl": [
   {
    "y": "Sebelum 1862",
-   "t": "Pusat Kesultanan Langkat masih berada di Gebang, pada masa Raja Ahmad.",
+   "t": "Pusat Kesultanan Langkat berada di Gebang pada masa pemerintahan Raja Ahmad.",
    "link": ""
   },
   {
    "y": "1862",
-   "t": "Sultan Musa memindahkan pusat pemerintahan ke Kampung Dalam, Tanjung Pura. Istana awal dan Kolam Kesultanan dibangun.",
+   "t": "Sultan Musa berpindah dari Gebang ke Kampung Dalam, Tanjung Pura. Kolam Kesultanan berkembang pada masa pemerintahannya.",
    "link": "titik-3"
   },
   {
-   "y": "± 1880",
-   "t": "Sultan Musa membangun Istana Darul Aman.",
-   "link": "titik-13"
-  },
-  {
-   "y": "1897",
-   "t": "Istana Darul Makmur dibangun pada masa Sultan Abdul Aziz. Pada masa ini juga dibangun Masjid Azizi, Gedung Kerapatan, dan Jam'iyah Mahmudiyah.",
+   "y": "1899–1902",
+   "t": "Pembangunan Masjid Azizi dimulai pada 1899 dan diresmikan pada 13 Juni 1902 pada masa Sultan Abdul Aziz.",
    "link": "titik-1"
   },
   {
-   "y": "1914 & 1921",
-   "t": "Madrasah Aziziah (1914) dan Madrasah Mahmudiyah (1921) berdiri; Tanjung Pura menjadi pusat pendidikan Islam.",
-   "link": "titik-2"
-  },
-  {
    "y": "1946",
-   "t": "Revolusi Sosial menyebabkan hancurnya Istana Kesultanan Langkat.",
+   "t": "Revolusi Sosial berdampak pada kompleks istana Kesultanan Langkat dan menyebabkan kehancuran bangunan istana.",
    "link": "titik-13"
   },
   {
-   "y": "1972",
-   "t": "Banjir besar tercatat melanda kawasan.",
-   "link": ""
+   "y": "1973",
+   "t": "Banjir besar melanda Tanjung Pura. Gedung Kerapatan digunakan sementara sebagai pusat kesehatan masyarakat karena fasilitas kesehatan lain terendam.",
+   "link": "titik-14"
   },
   {
    "y": "1982",
-   "t": "Ibu kota Kabupaten Langkat dipindahkan dari Binjai ke Stabat; peran administrasi Tanjung Pura bergeser.",
+   "t": "Peraturan Pemerintah Nomor 5 Tahun 1982 menetapkan pemindahan ibu kota Kabupaten Langkat dari Binjai ke Stabat.",
    "link": ""
   },
   {
-   "y": "2010",
-   "t": "Penetapan cagar budaya, termasuk Masjid Azizi dan Gedung Kerapatan.",
+   "y": "2000",
+   "t": "Gedung Kerapatan dialihfungsikan sebagai Museum Daerah Kabupaten Langkat.",
    "link": "titik-14"
+  },
+  {
+   "y": "2010",
+   "t": "Masjid Azizi ditetapkan sebagai cagar budaya peringkat nasional melalui SK PM.01/PW.007/MKP/2010.",
+   "link": "titik-1"
   },
   {
    "y": "2021",
@@ -555,17 +549,22 @@ export const D = {
   },
   {
    "y": "2023",
-   "t": "Komplek Makam Kesultanan Langkat ditetapkan sebagai Situs Cagar Budaya (SK Bupati Langkat No. 430-06/K/2023).",
+   "t": "Makam Kesultanan Langkat ditetapkan sebagai Situs Cagar Budaya melalui SK Bupati Langkat No. 430-06.a/K/2023.",
+   "link": "titik-1"
+  },
+  {
+   "y": "2024",
+   "t": "Kawasan Masjid Azizi tercatat sebagai Kawasan Cagar Budaya dengan nomor registrasi Ka-0001/TACB-LANGKAT/28/06/2024.",
    "link": "titik-1"
   },
   {
    "y": "2025",
-   "t": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah ditetapkan sebagai cagar budaya provinsi.",
+   "t": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah ditetapkan sebagai bangunan cagar budaya tingkat provinsi melalui Keputusan Gubernur Sumatera Utara Nomor 188.44/54/KPTS/2025.",
    "link": "titik-2"
   },
   {
    "y": "2026",
-   "t": "Survei lapangan dan pengembangan Tanjung Pura Smart Heritage Eco-Trail oleh tim MBKM IINCO USU.",
+   "t": "Survei lapangan dan pengembangan Tanjung Pura Smart Heritage Eco-Trail oleh tim 5.",
    "link": ""
   }
  ],
@@ -591,7 +590,7 @@ export const D = {
   "photos": [
    {
     "src": "media/drone_0725.jpg",
-    "cap": "Masjid Azizi dan Komplek Makam Kesultanan Langkat",
+    "cap": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat",
     "link": "titik-1"
    },
    {
@@ -624,6 +623,5 @@ export const D = {
     "link": "titik-3"
    }
   ],
-  "note": "Foto dan video drone: survei lapangan 3 Oktober 2026."
  }
 }
