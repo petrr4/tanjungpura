@@ -2,14 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot.jsx'
 import { D } from './data.js'
 import MapView from './MapView.jsx'
+import { CREDITS } from './credits.js'
+import { useAuth } from './hooks/useAuth.js'
+import { supabase } from './lib/supabase.js'
 
 const S = D.stops
 const MAIN = S.filter((s) => s.kind !== 'O').length
-const STATS = [['4,6 km', 'jarak'], ['15', 'titik'], ['±66 mnt', 'jalan kaki'], ['±3,3 jam', 'total']]
-const TABS = [['peta', '🗺 Peta'], ['tour', '🚶 Tour'], ['paspor', '🎫 Paspor'], ['eco', '🌿 Eco'], ['lokal', '🛍️ Lokal'], ['sejarah', '📜 Sejarah'], ['drone', '🚁 Dari Udara']]
-const HASH_VIEWS = ['sejarah', 'drone', 'paspor', 'eco', 'lokal']
-const GREEN = [['🥤', 'Membawa botol minum sendiri'], ['🚯', 'Tidak membuang sampah sembarangan'], ['♻️', 'Memilah sampah organik dan anorganik'], ['🚶', 'Berjalan kaki atau naik becak selama tour'], ['🛍️', 'Belanja di usaha lokal']]
-const DEFAULT_SAY = 'Ketuk nomor di peta untuk mengenal tiap titik. Titik berkedip kuning adalah tujuan berikutnya!'
+const STATS = [['4,6 km', 'jarak'], ['15', 'titik'], ['±66 menit', 'jalan kaki'], ['±3,3 jam', 'total']]
+const TABS = [['peta', '🗺 Peta'], ['tour', '🚶 Tur'], ['paspor', '🎫 Paspor'], ['eco', '🌿 Lingkungan'], ['lokal', '🛍️ Ekonomi'], ['sejarah', '📜 Sejarah'], ['drone', '🚁 Dari Udara'], ['credit', '✦ Credit']]
+const HASH_VIEWS = ['sejarah', 'drone', 'paspor', 'eco', 'lokal', 'credit']
+const GREEN = [['🥤', 'Membawa botol minum isi ulang'], ['🚯', 'Membuang sampah pada tempat yang tersedia'], ['♻️', 'Memilah sampah organik dan anorganik jika fasilitas tersedia'], ['🚶', 'Berjalan kaki atau menggunakan becak motor'], ['🛍️', 'Menggunakan layanan usaha masyarakat setempat']]
+const DEFAULT_SAY = 'Pilih nomor pada peta untuk membuka informasi setiap titik. Penanda berwarna kuning menunjukkan tujuan berikutnya.'
 const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
 
 const store = {
@@ -82,38 +85,74 @@ function confetti(canvas) {
   })()
 }
 
-function Feedback({ s, sent, onSent, toast }) {
+function Feedback({ s, sent, onSent, toast, user, onRequireLogin }) {
   const [rate, setRate] = useState('')
   const [text, setText] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
-  if (sent) return <div className="fb"><span className="ok">✅ Terima kasih, masukanmu untuk titik ini sudah terkirim.</span></div>
+
+  if (sent) return <div className="fb"><span className="ok">✅ Terima kasih. Masukan untuk titik ini telah tersimpan.</span></div>
+
   const send = async () => {
     const t = text.trim()
-    if (!rate && !t) { setMsg('Pilih emoji atau tulis masukan dulu ya.'); return }
-    setBusy(true); setMsg('Mengirim...')
-    const body = new URLSearchParams({ 'form-name': 'masukan', titik: s.no + '. ' + s.name, nilai: rate, komentar: t }).toString()
+    if (!rate && !t) {
+      setMsg('Pilih penilaian atau tulis masukan terlebih dahulu.')
+      return
+    }
+    if (!user?.id) {
+      setMsg('Masuk terlebih dahulu untuk mengirim dan menyimpan masukan.')
+      onRequireLogin()
+      return
+    }
+    if (!supabase) {
+      setMsg('Supabase belum dikonfigurasi. Periksa file .env.local.')
+      return
+    }
+
+    setBusy(true)
+    setMsg('Menyimpan masukan...')
     try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-      if (!r.ok) throw new Error('gagal')
-      onSent(s.id); toast('💬 Masukan terkirim')
-    } catch { setBusy(false); setMsg('Gagal mengirim. Coba lagi saat ada sinyal.') }
+      const { error } = await supabase.from('tour_feedback').insert({
+        user_id: user.id,
+        stop_id: String(s.id),
+        stop_name: `${s.no}. ${s.name}`,
+        rating: rate || null,
+        message: t || null,
+      })
+
+      if (error?.code === '23505') {
+        onSent(s.id)
+        toast('Masukan untuk titik ini sudah pernah dikirim dari akun ini.')
+        return
+      }
+      if (error) throw error
+
+      onSent(s.id)
+      setText('')
+      setRate('')
+      toast('💬 Masukan berhasil disimpan.')
+    } catch (sendError) {
+      setMsg(sendError.message || 'Masukan gagal disimpan. Silakan coba kembali.')
+    } finally {
+      setBusy(false)
+    }
   }
+
   return (
     <div className="fb">
       <b>💬 Masukan untuk titik ini</b>
-      <small>Opsional, boleh dilewati. Bantu kami mengembangkan heritage trail.</small>
+      <small>Masukan disimpan bersama profil pengunjung dan dapat dikirim satu kali untuk setiap titik.</small>
+      {!user && <button className="fb-login-link" type="button" onClick={onRequireLogin}>Masuk dengan nama dan email untuk mengirim masukan</button>}
       <div className="rate">
         {[['😍', 'Sangat suka'], ['🙂', 'Suka'], ['😐', 'Biasa'], ['🙁', 'Kurang']].map(([e, v]) => (
-          <button key={v} type="button" className={rate === v ? 'on' : ''} onClick={() => setRate(v)}>{e}</button>
+          <button key={v} type="button" aria-label={v} aria-pressed={rate === v} className={rate === v ? 'on' : ''} onClick={() => setRate(v)}>{e}</button>
         ))}
       </div>
-      <textarea maxLength={500} value={text} onChange={(e) => setText(e.target.value)} placeholder="Tulis kesan, saran, atau cerita tentang titik ini..." />
-      <div className="row"><button className="bt p" type="button" disabled={busy} onClick={send}>Kirim masukan</button><span className="note">{msg}</span></div>
+      <textarea maxLength={500} value={text} onChange={(e) => setText(e.target.value)} placeholder="Tuliskan masukan atau informasi tambahan mengenai titik ini..." />
+      <div className="row"><button className="bt p" type="button" disabled={busy} onClick={send}>{busy ? 'Menyimpan...' : 'Kirim masukan'}</button><span className="note" role="status">{msg}</span></div>
     </div>
   )
 }
-
 export default function App() {
   const [view, setView] = useState('peta')
   const [cur, setCur] = useState(0)
@@ -121,8 +160,12 @@ export default function App() {
   const [filter, setFilter] = useState('all')
   const [visited, setVisited] = useState(() => store.get('tp-visited', {}))
   const [green, setGreen] = useState(() => store.get('tp-green', {}))
-  const [fbSent, setFbSent] = useState(() => store.get('tp-fb', {}))
-  const [wel, setWel] = useState(() => !location.hash && !store.get('tp-wel', 0))
+  const [fbSent, setFbSent] = useState({})
+  const { user, profile, loading: authLoading, busy: authBusy, error: authError, configured: supabaseConfigured, signIn, signOut, clearError } = useAuth()
+  const [loginName, setLoginName] = useState('')
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginSubmitting, setLoginSubmitting] = useState(false)
+  const [wel, setWel] = useState(() => !location.hash && !store.get('tp-wel-v3', 0))
   const [mapSay, setMapSay] = useState(DEFAULT_SAY)
   const [mapRun, setMapRun] = useState(0)
   const [rpt, setRpt] = useState(0)
@@ -134,6 +177,66 @@ export default function App() {
   const toastTimer = useRef(null)
   const visitedRef = useRef(visited)
   visitedRef.current = visited
+
+  const openLogin = useCallback(() => {
+    clearError()
+    setLoginName(profile?.full_name || '')
+    setLoginEmail(profile?.email || '')
+    setLoginOpen(true)
+  }, [clearError, profile])
+
+const submitLogin = async (event) => {
+  event.preventDefault()
+  setLoginSubmitting(true)
+
+  try {
+    const savedProfile = await signIn(loginName, loginEmail)
+
+    show('peta')
+    setHash('peta')
+    setWel(false)
+    store.set('tp-wel-v3', 1)
+
+    toast(`Hai, ${savedProfile.full_name}! Selamat menjelajah.`)
+  } catch {
+    // Pesan kesalahan ditampilkan dari useAuth.
+  } finally {
+    setLoginSubmitting(false)
+  }
+}
+
+const handleLogout = async () => {
+  try {
+    await signOut()
+    setFbSent({})
+    setLoginName('')
+    setLoginEmail('')
+  } catch {
+    toast('Sesi belum dapat diakhiri. Coba kembali.')
+  }
+}
+
+  useEffect(() => {
+    if (!user?.id || !supabase) {
+      setFbSent({})
+      return undefined
+    }
+
+    let active = true
+    supabase.from('tour_feedback').select('stop_id').eq('user_id', user.id)
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) {
+          console.error('Gagal memuat riwayat masukan:', error.message)
+          setFbSent({})
+          return
+        }
+        const sentMap = Object.fromEntries((data || []).map((row) => [row.stop_id, 1]))
+        setFbSent(sentMap)
+      })
+
+    return () => { active = false }
+  }, [user?.id])
 
   const toast = useCallback((t) => {
     setToastT(t)
@@ -177,8 +280,8 @@ export default function App() {
     store.set('tp-visited', v); setVisited(v)
     const n = Object.keys(v).length
     if (val && n > before) {
-      toast(`🎫 Stempel ${s.no} didapat!`)
-      if (n === MAIN) { confetti(cf.current); setTimeout(() => toast('🎉 Semua stempel terkumpul!'), 900) }
+      toast(`🎫 Stempel titik ${s.no} telah diperoleh.`)
+      if (n === MAIN) { confetti(cf.current); setTimeout(() => toast('🎉 Seluruh stempel telah terkumpul.'), 900) }
     }
   }
 
@@ -229,9 +332,9 @@ export default function App() {
     if (cur === MAIN - 1) { show('paspor'); setHash('paspor'); return }
     openDetail(cur + 1)
   }
-  const closeWel = () => { setWel(false); store.set('tp-wel', 1) }
+  const closeWel = () => { setWel(false); store.set('tp-wel-v3', 1) }
   const share = async () => {
-    const text = `Aku sudah mengumpulkan ${count} dari ${MAIN} stempel di Tanjung Pura Heritage Eco-Trail!`
+    const text = `Saya telah mengumpulkan ${count} dari ${MAIN} stempel di Tanjung Pura Heritage Eco-Trail.`
     const url = location.origin + location.pathname
     try {
       if (navigator.share) await navigator.share({ title: 'Tanjung Pura Heritage Eco-Trail', text, url })
@@ -243,9 +346,154 @@ export default function App() {
 
   const s = S[cur]
   const sh = sheetIdx != null ? S[sheetIdx] : null
-  const pasporSay = count === 0 ? 'Paspormu masih kosong. Yuk mulai dari Masjid Azizi!' : count === MAIN ? 'Luar biasa! Semua stempel sudah terkumpul. Terima kasih sudah menjelajah Tanjung Pura!' : `Hebat! ${count} stempel sudah terkumpul. Tinggal ${MAIN - count} lagi.`
+  const pasporSay = count === 0 ? 'Paspor belum memiliki stempel. Kunjungan dapat dimulai dari Masjid Azizi.' : count === MAIN ? 'Seluruh stempel telah terkumpul. Terima kasih telah mengunjungi Tanjung Pura.' : `Sebanyak ${count} stempel telah terkumpul. Tersisa ${MAIN - count} titik.`
   const med = [...s.vids.map((v) => <video key={v.src} src={v.src} poster={v.poster} controls muted playsInline loop preload="none" onError={hideBroken} />), ...s.imgs.map((u) => <img key={u} src={u} alt={s.cap || s.name} onError={hideBroken} />)]
   const cnt = s.imgs.length + s.vids.length
+
+  // Halaman loading ketika memeriksa sesi
+if (authLoading) {
+  return (
+    <main className="auth-gate auth-gate-loading">
+      <div className="auth-loading-card">
+        <span className="auth-gate-mark">USU</span>
+        <span className="auth-gate-kicker">
+          TANJUNG PURA HERITAGE ECO-TRAIL
+        </span>
+        <h1>Menyiapkan perjalanan...</h1>
+        <span className="auth-loader" />
+      </div>
+    </main>
+  )
+}
+
+// Pengunjung wajib mendaftar sebelum menjelajah
+if (!profile) {
+  return (
+    <main className="auth-gate">
+      <div className="auth-gate-decoration auth-gate-decoration-one" />
+      <div className="auth-gate-decoration auth-gate-decoration-two" />
+
+      <div className="auth-gate-shell">
+
+        <section className="auth-gate-story">
+          <div className="auth-gate-brand">
+            <span className="auth-gate-mark">USU</span>
+            <span>UNIVERSITAS SUMATERA UTARA</span>
+          </div>
+
+          <p className="auth-gate-overline">
+            SEJARAH · BUDAYA · LINGKUNGAN
+          </p>
+
+          <h1>
+            Kenali 
+            <br />
+            <em>Tanjung Pura.</em>
+          </h1>
+
+          <p className="auth-gate-description">
+            Mulai perjalanan untuk menelusuri warisan sejarah,
+            ruang budaya, dan lingkungan di kawasan Tanjung Pura,
+            Kabupaten Langkat.
+          </p>
+
+          <div className="auth-gate-facts">
+            <span><b>15</b> titik warisan</span>
+            <i>✳</i>
+            <span><b>4,6 KM</b> jalur eksplorasi</span>
+          </div>
+
+          <p className="auth-gate-affiliation">
+            FAKULTAS TEKNIK · UNIVERSITAS SUMATERA UTARA
+          </p>
+        </section>
+
+        <section className="auth-register-card">
+          <span className="auth-register-kicker">
+            LANGKAH PERTAMA
+          </span>
+
+          <h2>Daftar untuk mulai menjelajah</h2>
+
+          <p>
+            Kenalkan dirimu terlebih dahulu. Setelah mendaftar,
+            kamu dapat membuka peta, mengikuti tur, dan
+            mengirim masukan di setiap titik.
+          </p>
+
+          <form onSubmit={submitLogin}>
+            <label htmlFor="visitor-name">Nama lengkap</label>
+
+            <input
+              id="visitor-name"
+              type="text"
+              autoComplete="name"
+              maxLength={100}
+              required
+              value={loginName}
+              onChange={(event) => {
+                setLoginName(event.target.value)
+                if (authError) clearError()
+              }}
+              placeholder="Masukkan nama lengkap"
+            />
+
+            <label htmlFor="visitor-email">Alamat email</label>
+
+            <input
+              id="visitor-email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              value={loginEmail}
+              onChange={(event) => {
+                setLoginEmail(event.target.value)
+                if (authError) clearError()
+              }}
+              placeholder="nama@email.com"
+            />
+
+            {authError && (
+              <p className="auth-error" role="alert">
+                {authError}
+              </p>
+            )}
+
+            {!supabaseConfigured && (
+              <div className="auth-setup-note">
+                Supabase belum dikonfigurasi. Salin .env.example
+                menjadi .env.local, isi Project URL dan Publishable
+                Key, lalu jalankan ulang website.
+              </div>
+            )}
+
+            <button
+              className="auth-submit auth-register-submit"
+              type="submit"
+              disabled={
+                loginSubmitting ||
+                authBusy ||
+                !supabaseConfigured
+              }
+            >
+              {loginSubmitting || authBusy
+                ? 'Menyiapkan akun...'
+                : 'Daftar & Jelajahi'}
+
+              <span>↗</span>
+            </button>
+          </form>
+        </section>
+
+      </div>
+
+      <p className="auth-gate-footer">
+        TANJUNG PURA · LANGKAT · SUMATERA UTARA
+      </p>
+    </main>
+  )
+}
 
   return (
     <>
@@ -256,12 +504,35 @@ export default function App() {
             <div>
               <p className="kick">Digital Heritage Map · MBKM IINCO 2026</p>
               <h1>Tanjung Pura Heritage Eco-Trail</h1>
-              <p>Jelajahi pusaka, jaga lingkungan, dukung usaha lokal, bersama Kak Pura.</p>
+              <p>Peta digital yang memuat informasi 15 titik pusaka, kondisi lingkungan, dan aktivitas ekonomi lokal di Tanjung Pura.</p>
             </div>
           </div>
           <div className="stats">{STATS.map(([b, l]) => <div key={l}><b>{b}</b><span>{l}</span></div>)}</div>
           <div className="prog"><i style={{ width: (count / MAIN) * 100 + '%' }} /></div>
-          <div className="progt">{count === MAIN ? '🎉 Semua titik sudah kamu kunjungi!' : `🎫 ${count} dari ${MAIN} stempel terkumpul`}</div>
+          <div className="progt">{count === MAIN ? '🎉 Seluruh titik telah dikunjungi.' : `🎫 ${count} dari ${MAIN} stempel terkumpul`}</div>
+         <div className="account-bar account-bar-user">
+
+  <div className="account-user-identity">
+    <span className="account-avatar">
+      {profile.full_name.trim().charAt(0).toUpperCase()}
+    </span>
+
+    <div className="account-copy">
+      <strong>Hai, {profile.full_name}!</strong>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    className="account-logout"
+    disabled={authBusy}
+    onClick={handleLogout}
+  >
+    <span>Keluar</span>
+    <b>↗</b>
+  </button>
+
+</div>
         </div>
       </header>
 
@@ -290,8 +561,8 @@ export default function App() {
             <span><i className="l" style={{ background: 'var(--o)' }} />Rute utama</span>
             <span><i style={{ background: 'var(--ok)' }} />Eco-Node (rencana)</span>
           </div>
-          <input className="srch" type="search" placeholder="Cari titik, misalnya masjid atau klenteng" aria-label="Cari titik" value={q} onChange={(e) => setQ(e.target.value)} />
-          {found.length === 0 && <p className="note">Tidak ada titik yang cocok.</p>}
+          <input className="srch" type="search" placeholder="Cari lokasi, misalnya masjid atau klenteng" aria-label="Cari titik" value={q} onChange={(e) => setQ(e.target.value)} />
+          {found.length === 0 && <p className="note">Tidak ditemukan titik yang sesuai.</p>}
           <ul className="list">
             {found.map(([p, i]) => (
               <li key={p.id}><button onClick={() => openSheet(i)}><span className={'num ' + p.kind.toLowerCase()}>{p.no}</span><span className="ic">{p.icon}</span>{p.name}<span className="chk">{visited[p.id] ? '✓' : ''}</span></button></li>
@@ -311,23 +582,50 @@ export default function App() {
               </div>
             </Bubble>
             {cnt > 0 && <><div className={'gal' + (cnt === 1 ? ' one' : '')}>{med}</div>{s.cap && <p className="cap">{s.cap}{cnt > 1 ? ' · geser untuk foto/video lain ›' : ''}</p>}</>}
+            <section className="archive-card" aria-label={'Foto tempo dulu ' + s.name}>
+              <div className="archive-head">
+                <span className="archive-symbol" aria-hidden="true">▤</span>
+                <div><h3>Foto tempo dulu</h3><p>Dokumentasi arsip historis untuk lokasi ini.</p></div>
+              </div>
+              {s.archive?.src ? (
+                <figure className="archive-figure">
+                  <img src={s.archive.src} alt={s.archive.caption || ('Foto arsip ' + s.name)} loading="lazy" onError={hideBroken} />
+                  {s.archive.caption && <figcaption>{s.archive.caption}</figcaption>}
+                  {s.archive.source && <p className="archive-source">Sumber: {s.archive.source}</p>}
+                </figure>
+              ) : (
+                <div className="archive-placeholder" role="img" aria-label="Slot foto arsip belum diisi">
+                  <span aria-hidden="true">▧</span><small>Foto arsip belum ditambahkan</small>
+                </div>
+              )}
+            </section>
             <details className="more" open={!(s.body.length > 1 || s.status)}>
-              <summary>Baca selengkapnya</summary>
+              <summary>Informasi selengkapnya</summary>
               {s.body.map((p, k) => <p key={k}>{p}</p>)}
               {s.status && <div className="info"><b>Status</b>{s.status}</div>}
               {s.sekitar && <div className="info"><b>Di sekitar</b>{s.sekitar}</div>}
             </details>
-            <div className="meta"><span>⏱ Singgah ±{s.stay} mnt</span><span>🚶 Ke titik {cur + 2 > MAIN ? 1 : cur + 2}: {s.dist} m · {s.walk} mnt</span></div>
+            <div className="meta"><span>⏱ Durasi kunjungan ±{s.stay} menit</span><span>🚶 Ke titik {cur + 2 > MAIN ? 1 : cur + 2}: {s.dist} m · {s.walk} menit</span></div>
             <div className="btns">
-              <a className="bt s" href={s.maps} target="_blank" rel="noopener noreferrer">📍 Buka di Maps{s.approx ? ' (perkiraan)' : ''}</a>
+              <a className="bt s" href={s.maps} target="_blank" rel="noopener noreferrer">📍 Buka Google Maps{s.approx ? ' (koordinat perkiraan)' : ''}</a>
               <button className="bt s" onClick={() => { show('peta'); setHash('peta'); openSheet(cur); setTimeout(() => document.getElementById('map')?.scrollIntoView({ behavior: 'smooth' }), 0) }}>🗺 Lihat di peta</button>
               <button className="bt s" onClick={() => mark(cur, !visited[s.id])}>{visited[s.id] ? '✅ Sudah dikunjungi' : '☑️ Tandai dikunjungi'}</button>
             </div>
-            {s.env && <div className="envc eco"><span className="ic">{s.env[0]}</span><div><b>Kondisi lingkungan: {s.env[1]}</b>{s.env[2]}</div></div>}
-            {s.eco_node && <div className="envc node"><span className="ic">♻️</span><div><b>Rencana Heritage Eco-Node</b>Kandidat lokasi titik eco: pemilahan sampah, penunjuk arah, dan pesan lingkungan.</div></div>}
-            {s.local && <div className="envc loc"><span className="ic">🛍️</span><div><b>Mampir di sini</b>{s.local}</div></div>}
-            <div className="envc tip"><span className="ic">🌱</span><div><b>Eco-tip Kak Pura</b>{s.tip}</div></div>
-            <Feedback s={s} sent={!!fbSent[s.id]} toast={toast} onSent={(id) => { const f = { ...fbSent, [id]: 1 }; store.set('tp-fb', f); setFbSent(f) }} />
+            {s.env && <div className="envc eco"><span className="ic">{s.env[0]}</span><div><b>Temuan lingkungan: {s.env[1]}</b>{s.env[2]}</div></div>}
+            {s.eco_node && <div className="envc node"><span className="ic">♻️</span><div><b>Rencana Heritage Eco-Node</b>Rencana fasilitas meliputi tempat pemilahan sampah, penunjuk arah, kode QR informasi, dan media edukasi lingkungan.</div></div>}
+            {s.local && <div className="envc loc"><span className="ic">🛍️</span><div><b>Aktivitas ekonomi sekitar</b>{s.local}</div></div>}
+            {s.tip && <div className="envc tip"><span className="ic">🌱</span><div><b>Panduan kunjungan</b>{s.tip}</div></div>}
+<Feedback
+  s={s}
+  sent={!!fbSent[s.id]}
+  user={user}
+  toast={toast}
+  onRequireLogin={() =>
+    toast('Silakan daftar terlebih dahulu untuk mengirim masukan.')
+  }
+  onSent={(id) =>
+    setFbSent((current) => ({ ...current, [id]: 1 }))
+  }/>
           </div>
         </section>
 
@@ -345,35 +643,34 @@ export default function App() {
             </button>
           </div>
           <button className="bt p" style={{ marginTop: 12 }} onClick={share}>📤 Bagikan progres</button>
-          <p className="note" style={{ marginTop: 12 }}>Stempel terisi saat kamu menekan "Berikutnya" atau "Tandai" di setiap titik. Ketuk stempel untuk membuka titiknya.</p>
+          <p className="note" style={{ marginTop: 12 }}>Stempel tercatat setelah tombol “Berikutnya” atau “Tandai dikunjungi” dipilih. Pilih stempel untuk membuka informasi lokasi terkait.</p>
         </section>
 
         {/* ECO */}
         <section className={'view' + (view === 'eco' ? ' on' : '')} id="v-eco">
-          <div className="ecohero"><h3>🌿 Eco di Heritage Eco-Trail</h3><p>Disusun bersama tim Teknik Lingkungan: kondisi lingkungan di sepanjang rute, rencana Heritage Eco-Node, dan aksi kecil yang bisa kamu lakukan.</p></div>
+          <div className="ecohero"><h3>🌿 Eco di Heritage Eco-Trail</h3><p>Bagian ini memuat hasil pengamatan lingkungan di sejumlah titik rute dan rencana pengembangan Heritage Eco-Node.</p></div>
           <h3>Kondisi lingkungan di rute</h3>
           <div className="cards">
             {S.filter((p) => p.env).map((p) => (
-              <div className="card2" key={p.id}><h4>{p.env[0]} {p.no}. {p.name}</h4><p><b>{p.env[1]}.</b> {p.env[2]}</p><button className="bt s" onClick={() => go(p.id)}>Lihat titik ›</button></div>
+              <div className="card2" key={p.id}><h4>{p.env[0]} {p.no}. {p.name}</h4><p><b>{p.env[1]}.</b> {p.env[2]}</p><button className="bt s" onClick={() => go(p.id)}>Lihat lokasi ›</button></div>
             ))}
           </div>
-          <p className="note">Temuan awal dari survei 3 Okt 2026. Data titik lain sedang dikumpulkan tim Teknik Lingkungan (sampah, drainase, genangan).</p>
           <h3>Heritage Eco-Node (rencana)</h3>
-          <div className="card2"><h4>♻️ Titik eco di sekitar Masjid Azizi</h4><p>Prototype ringan dan bisa dibongkar pasang: penunjuk arah, QR informasi, fasilitas pemilahan sampah sederhana, dan pesan lingkungan. Lokasi final ditetapkan setelah diagnosis dan diskusi bersama warga.</p><button className="bt s" onClick={() => go('titik-1')}>Lihat titik 1 ›</button></div>
+          <div className="card2"><h4>♻️ Titik eco di sekitar Masjid Azizi</h4><p>Rancangan awal mencakup penunjuk arah, kode QR informasi, fasilitas pemilahan sampah, dan media informasi lingkungan. Penentuan lokasi akhir menunggu hasil kajian dan koordinasi dengan warga.</p><button className="bt s" onClick={() => go('titik-1')}>Lihat titik 1 ›</button></div>
           <h3>Tantangan Jejak Hijau 🌱</h3>
-          <p className="note" style={{ marginTop: 0 }}>Centang aksi yang kamu lakukan selama tour untuk mendapat stempel hijau di paspor.</p>
+          <p className="note" style={{ marginTop: 0 }}>Pilih aktivitas yang dilakukan selama tur untuk memperoleh stempel hijau pada paspor.</p>
           <div>{GREEN.map((g, i) => <div key={i} className={'chk2' + (green[i] ? ' on' : '')} onClick={() => toggleGreen(i)}><span className="bx">{green[i] ? '✅' : g[0]}</span>{g[1]}</div>)}</div>
         </section>
 
         {/* LOKAL */}
         <section className={'view' + (view === 'lokal' ? ' on' : '')} id="v-lokal">
-          <div className="ecohero" style={{ background: 'linear-gradient(135deg,#E2702A,#a14d17)' }}><h3>🛍️ Ekonomi Lokal</h3><p>Disusun bersama tim Teknik Industri: mampir ke usaha warga di sepanjang rute supaya tour juga memberi manfaat ekonomi bagi masyarakat.</p></div>
+          <div className="ecohero" style={{ background: 'linear-gradient(135deg,#E2702A,#a14d17)' }}><h3>🛍️ Ekonomi Lokal</h3><p>Bagian ini memuat informasi aktivitas perdagangan, usaha masyarakat, kuliner, dan transportasi di sekitar rute.</p></div>
           <div className="cards">
             <div className="card2"><h4>🧺 Pedagang sore di Masjid Azizi</h4><p>Pedagang kecil berjualan makanan ringan dan minuman di sekitar halaman masjid, terutama sore hari.</p><button className="bt s" onClick={() => go('titik-1')}>Titik terdekat: 1 ›</button></div>
             <div className="card2"><h4>🏪 Koridor ruko lama</h4><p>Toko dan usaha keluarga di deretan ruko lama Pecinan.</p><button className="bt s" onClick={() => go('RUKO')}>Lihat titiknya ›</button></div>
             <div className="card2"><h4>🍬 Kuliner khas</h4><p><b>Dodol pulut</b> (ketan, santan, gula merah, dibungkus daun pinang kering; sentra di Desa Paya Perupuk, Pematang Tengah, dan Serapuh Asli), <b>bubur pedas Melayu</b> (tradisi berbuka puasa), dan <b>soto udang</b>.</p></div>
-            <div className="card2"><h4>🛺 Becak motor</h4><p>Alternatif untuk menjangkau titik yang berjauhan, misalnya bagian utara (SMPN 1 dan RS Umum). Tanyakan tarif ke pengemudi sebelum naik.</p></div>
-            <div className="card2"><h4>🏬 Pasar Tradisional Tanjung Pura</h4><p>Titik keramaian dan pusat perdagangan harian warga.</p></div>
+            <div className="card2"><h4>🛺 Becak motor</h4><p>Becak motor merupakan salah satu moda transportasi yang dapat digunakan untuk menjangkau titik yang berjauhan, termasuk SMPN 1 Tanjung Pura dan RS Umum Tanjung Pura.</p></div>
+            <div className="card2"><h4>🏬 Pasar Tradisional Tanjung Pura</h4><p>Salah satu lokasi kegiatan perdagangan harian masyarakat di Tanjung Pura.</p></div>
           </div>
           <p className="note">Daftar usaha mitra (pilot partners) sedang dipetakan tim Teknik Industri dan akan ditambahkan.</p>
         </section>
@@ -392,23 +689,74 @@ export default function App() {
           <div className="pills">{['🍬 Dodol pulut', '🥣 Bubur pedas Melayu', '🦐 Soto udang'].map((x) => <span key={x}>{x}</span>)}</div>
         </section>
 
+
+        {/* CREDIT */}
+        <section className={'view credit-view' + (view === 'credit' ? ' on' : '')} id="v-credit">
+          <div className="credit-intro">
+            <span className="credit-kicker">TIM PELAKSANA</span>
+            <h2>Credit</h2>
+            <p>Informasi tim penyusun, dosen pembimbing lapangan, dan mitra kegiatan Tanjung Pura Heritage Eco-Trail.</p>
+          </div>
+
+          <section className="credit-section">
+            <h3>Ketua Tim</h3>
+            <article className="credit-person credit-lead">
+              <span className="credit-number">01</span>
+              <div><h4>{CREDITS.chair.name}</h4><p>NIM: {CREDITS.chair.nim}</p><p>Program Studi: {CREDITS.chair.studyProgram}</p></div>
+              <span className="credit-role">Ketua</span>
+            </article>
+          </section>
+
+          <section className="credit-section">
+            <h3>Anggota Tim</h3>
+            <div className="credit-grid">
+              {CREDITS.members.map((member) => (
+                <article className="credit-person" key={member.number}>
+                  <span className="credit-number">{String(member.number + 1).padStart(2, '0')}</span>
+                  <div><h4>{member.name}</h4><p>NIM: {member.nim}</p><p>Program Studi: {member.studyProgram}</p></div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="credit-section">
+            <h3>Dosen Pembimbing Lapangan</h3>
+            <article className="credit-person credit-single">
+              <span className="credit-mark">✦</span>
+              <div><h4>{CREDITS.supervisor.name}</h4><p>{CREDITS.supervisor.role}</p></div>
+            </article>
+          </section>
+
+          <section className="credit-section">
+            <h3>Mitra Kegiatan</h3>
+            <article className="credit-person credit-single">
+              <span className="credit-mark">⌂</span>
+              <div><h4>{CREDITS.partner.name}</h4><p>{CREDITS.partner.description}</p></div>
+            </article>
+          </section>
+          <p className="credit-edit-note">Data nama, NIM, dan program studi dapat diperbarui melalui berkas <code>src/credits.js</code>.</p>
+          <div className="credit-developed">
+            <span>Developed by</span>
+            <strong>{CREDITS.developer?.name || 'Nama Pengembang'}</strong>
+          </div>
+        </section>
+
         {/* DRONE */}
         <section className={'view' + (view === 'drone' ? ' on' : '')} id="v-drone">
           <h3 style={{ marginTop: 4 }}>Tanjung Pura dari udara</h3>
           <div className="dgal">
             {(D.drone.videos || []).map((v) => (
-              <figure key={v.src}><video src={v.src} controls muted playsInline preload="none" poster={v.poster || ''} onError={hideBroken} /><figcaption>{v.cap}{v.link && <> · <a href={'#' + v.link}>lihat titik</a></>}</figcaption></figure>
+              <figure key={v.src}><video src={v.src} controls muted playsInline preload="none" poster={v.poster || ''} onError={hideBroken} /><figcaption>{v.cap}{v.link && <> · <a href={'#' + v.link}>Lihat titik</a></>}</figcaption></figure>
             ))}
             {(D.drone.photos || []).map((p) => (
-              <figure key={p.src}><img src={p.src} alt={p.cap || 'Foto drone'} loading="lazy" onError={hideBroken} /><figcaption>{p.cap}{p.link && <> · <a href={'#' + p.link}>lihat titik</a></>}</figcaption></figure>
+              <figure key={p.src}><img src={p.src} alt={p.cap || 'Foto drone'} loading="lazy" onError={hideBroken} /><figcaption>{p.cap}{p.link && <> · <a href={'#' + p.link}>Lihat titik</a></>}</figcaption></figure>
             ))}
           </div>
           <p className="note">{D.drone.note}</p>
         </section>
 
         <footer>
-          Disusun oleh Tim MBKM IINCO Tanjung Pura Smart Heritage Eco-Trail: Arsitektur (heritage), Teknik Lingkungan (eco), Teknik Industri (ekonomi lokal), Fakultas Teknik USU, 2026.<br />
-          Sumber: survei lapangan berkoordinat GPS dan dokumentasi drone 3 Okt 2026; Oetomo (2003); Nasution &amp; Widya (2014); SIGARDA Sumatera Utara; Kajian Grand Design Kawasan Bersejarah Tanjung Pura (2021). Foto arsip: KITLV. Jarak diukur di atas jaringan jalan basemap kelompok, asumsi jalan kaki 4 km/jam. Draf awal; informasi sejarah sedang diverifikasi dan dilengkapi.
+          Tanjung Pura Heritage Eco-Trail · Tim MBKM IINCO · Fakultas Teknik, Universitas Sumatera Utara · 2026.<br />
         </footer>
       </main>
 
@@ -421,7 +769,7 @@ export default function App() {
               <h4>{sh.icon + ' ' + sh.no + '. ' + sh.name}</h4>
               <p>{sh.say}</p>
               <div className="btns">
-                <button className="bt p" onClick={() => openDetail(sheetIdx)}>Buka cerita ›</button>
+                <button className="bt p" onClick={() => openDetail(sheetIdx)}>Buka informasi ›</button>
                 <a className="bt s" href={sh.maps} target="_blank" rel="noopener noreferrer">📍 Maps</a>
               </div>
             </div>
@@ -436,14 +784,55 @@ export default function App() {
         </div>
       </div>
 
-      <div className={'wel' + (wel ? ' on' : '')}>
-        <div className="card">
-          <Mascot />
-          <h2>Halo, aku Kak Pura! 👋</h2>
-          <p>Aku akan menemanimu menyusuri 15 titik pusaka Tanjung Pura, sambil menjaga lingkungan dan mendukung usaha warga. Kumpulkan semua stempel di paspormu, ya!</p>
-          <div className="hint"><span><i>👆</i>Ketuk titik</span><span><i>🔊</i>Dengarkan cerita</span><span><i>🌱</i>Aksi hijau</span><span><i>🎫</i>Kumpulkan stempel</span></div>
-          <button className="bt p" onClick={() => { closeWel(); const n = nextIdx(); openDetail(n < 0 ? 0 : n) }}>🚶 Mulai Tour</button>
-          <button className="bt s" onClick={() => { closeWel(); show('peta'); setHash('peta') }}>🗺 Lihat Peta</button>
+      <div className={'wel' + (wel ? ' on' : '')} aria-hidden={!wel}>
+        <div className="wel-poster">
+          <div className="wel-topline">
+            <div className="wel-brand">
+              <span className="wel-brand-mark">USU</span>
+              <span>UNIVERSITAS SUMATERA UTARA</span>
+            </div>
+            <span className="wel-edition">MBKM · IINCO 2026</span>
+          </div>
+
+          <div className="wel-layout">
+            <div className="wel-copy">
+              <p className="wel-overline"><i /> MENELUSURI JEJAK SEJARAH</p>
+              <h2 className="wel-title" aria-label="Tanjung Pura">
+                <span className="wel-title-main">TANJUNG</span>
+                <span className="wel-title-script">Pura<span className="wel-title-dot">.</span></span>
+              </h2>
+              <div className="wel-ribbon"><span>HERITAGE</span><i>✳</i><span>ECO-TRAIL</span></div>
+              <p className="wel-description">Jelajahi warisan sejarah, ruang budaya, dan jejak lingkungan di kawasan Tanjung Pura, Kabupaten Langkat.</p>
+              <button className="wel-enter" onClick={() => { closeWel(); show('peta'); setHash('peta') }}>
+                <span>Mulai penjelajahan</span><b aria-hidden="true">↗</b>
+              </button>
+              <p className="wel-affiliation">FAKULTAS TEKNIK · UNIVERSITAS SUMATERA UTARA</p>
+            </div>
+
+            <div className="wel-art" aria-label="Lambang Universitas Sumatera Utara">
+              <span className="wel-art-ring wel-art-ring-one" />
+              <span className="wel-art-ring wel-art-ring-two" />
+              <span className="wel-art-star wel-art-star-one" aria-hidden="true">✳</span>
+              <span className="wel-art-star wel-art-star-two" aria-hidden="true">✦</span>
+              <span className="wel-art-dash wel-art-dash-one" aria-hidden="true" />
+              <span className="wel-art-dash wel-art-dash-two" aria-hidden="true" />
+              <div className="wel-emblem-wrap">
+                <span className="wel-emblem-fallback" aria-hidden="true">USU</span>
+                <img className="wel-emblem" src="https://www.usu.ac.id/images/compressed/logos/logo-usu.svg?q=75&amp;w=512" alt="Lambang resmi Universitas Sumatera Utara" onError={hideBroken} />
+              </div>
+              <span className="wel-art-caption">UNIVERSITAS SUMATERA UTARA</span>
+              <span className="wel-art-location">LANGKAT · SUMATERA UTARA</span>
+            </div>
+          </div>
+
+          <div className="wel-bottomline">
+            <span><b>15</b> TITIK WARISAN</span>
+            <span className="wel-bottom-sep">✳</span>
+            <span><b>4,6 KM</b> JALUR EKSPLORASI</span>
+            <span className="wel-bottom-sep">✳</span>
+            <span>SEJARAH · BUDAYA · LINGKUNGAN</span>
+          </div>
+          <span className="wel-side-note" aria-hidden="true">TANJUNG PURA — LANGKAT</span>
         </div>
       </div>
 
