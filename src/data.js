@@ -31,9 +31,7 @@ export const D = {
    "approx": false,
    "icon": "🕌",
    "say": "Pembangunan Masjid Azizi dimulai pada 1899 dan diresmikan pada 13 Juni 1902. Kompleksnya mencakup Makam Kesultanan Langkat, termasuk makam Pahlawan Nasional Tengku Amir Hamzah.",
-   "env": [
-    "🟡",
-   ],
+   "env": ["🟡", "Perlu perhatian", "Sampah dari aktivitas pedagang sore di halaman masjid perlu dikelola dan dipilah."],
    "local": "Pada sore hari, pedagang di sekitar halaman Masjid Azizi menjual makanan ringan dan minuman.",
    "tip": "Pengunjung dapat menggunakan botol minum isi ulang selama kegiatan kunjungan.",
    "eco_node": true
@@ -99,9 +97,7 @@ export const D = {
    "approx": true,
    "icon": "💧",
    "say": "Kolam Kesultanan dibangun pada masa Sultan Musa sebagai tempat mandi dan rekreasi keluarga kesultanan. Kolam itu kemudian diperluas pada masa Sultan Abdul Aziz. Bekas lokasinya kini berupa lahan terbuka berpagar.",
-   "env": [
-    "🟡",
-   ],
+   "env": ["🟡", "Perlu perhatian", "Dari foto drone terlihat sampah menumpuk di sisi pagar lahan bekas kolam."],
    "local": null,
    "tip": "Rute ini dapat ditempuh dengan berjalan kaki atau menggunakan becak motor.",
    "eco_node": false
@@ -195,9 +191,7 @@ export const D = {
    "approx": true,
    "icon": "🏚️",
    "say": "Rumah Kepala Pengawal Istana merupakan bangunan dua lantai dengan dinding kayu gelap, kolong berwarna kuning, dan dua tangga. ",
-   "env": [
-    "🔴",
-   ],
+   "env": ["🔴", "Rawan genangan", "Halaman rumah tergenang saat survei; drainase di titik ini perlu ditangani."],
    "local": null,
    "tip": "",
    "eco_node": false

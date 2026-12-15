@@ -1,14 +1,16 @@
+import { UMKM, umkmTitik, linkMaps } from './umkm.js'
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { GEO, ECO_GEO } from './geo.js'
 import { ROUTE_GEO } from './routegeo.js'
 
-export default function MapView({ stops, visited, nx, sheetIdx, filter, onSelect, onClose, onEco }) {
+export default function MapView({ stops, visited, nx, sheetIdx, filter, fokus, onSelect, onClose, onEco }) {
   const el = useRef(null)
   const map = useRef(null)
   const layer = useRef(null)
   const cb = useRef({})
+  const tanda = useRef({})
   cb.current = { onSelect, onClose, onEco }
 
   useEffect(() => {
@@ -60,9 +62,18 @@ export default function MapView({ stops, visited, nx, sheetIdx, filter, onSelect
         interactive: !dim,
         opacity: dim ? 0.12 : 1,
         zIndexOffset: i === sheetIdx ? 1000 : 0,
-        icon: L.divIcon({ className: 'pin-wrap', html: `<div class="${cls}"><span>${s.no}</span></div>`, iconSize: [30, 30], iconAnchor: [15, 15] }),
+        icon: L.divIcon({ className: 'pin-wrap', html: `<div class="${cls}"><span>${s.no}</span></div>${umkmTitik(s.id).length ? '<i style="position:absolute;top:-10px;right:-10px;font-style:normal">🛍️</i>' : ''}`, iconSize: [30, 30], iconAnchor: [15, 15] }),
       })
         .on('click', () => cb.current.onSelect(i))
+        .addTo(g)
+    })
+    Object.entries(UMKM).filter(([, u]) => u.pos).forEach(([k, u]) => {
+      tanda.current[k] = L.marker(u.pos, {
+        title: u.nama,
+        alt: u.nama,
+        icon: L.divIcon({ className: 'pin-wrap', html: '<div class="mk eco">🛍️</div>', iconSize: [26, 26], iconAnchor: [13, 13] }),
+      })
+        .bindPopup(`<b>${u.nama}</b><br>${u.produk}<br><a href="${linkMaps(k)}" target="_blank" rel="noopener noreferrer">Buka di Maps</a>`)
         .addTo(g)
     })
     L.marker(ECO_GEO, {
@@ -73,6 +84,19 @@ export default function MapView({ stops, visited, nx, sheetIdx, filter, onSelect
       .on('click', () => cb.current.onEco())
       .addTo(g)
   }, [stops, visited, nx, sheetIdx, filter])
+
+  // dipanggil saat nama UMKM diklik: geser peta ke penandanya
+  useEffect(() => {
+    if (!fokus) return
+    const id = setTimeout(() => {
+      const mk = tanda.current[fokus.k]
+      if (!map.current || !mk) return
+      map.current.invalidateSize()
+      map.current.setView(mk.getLatLng(), 18)
+      mk.openPopup()
+    }, 350)
+    return () => clearTimeout(id)
+  }, [fokus])
 
   useEffect(() => {
     if (sheetIdx == null || !map.current) return

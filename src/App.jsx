@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot.jsx'
 import { D } from './data.js'
 import MapView from './MapView.jsx'
+import { UMKM, FASILITAS, umkmTitik, linkMaps } from './umkm.js'
 import { CREDITS } from './credits.js'
 import { useAuth } from './hooks/useAuth.js'
 import { supabase } from './lib/supabase.js'
@@ -9,8 +10,8 @@ import { supabase } from './lib/supabase.js'
 const S = D.stops
 const MAIN = S.filter((s) => s.kind !== 'O').length
 const STATS = [['4,6 km', 'jarak'], ['15', 'titik'], ['±66 menit', 'jalan kaki'], ['±3,3 jam', 'total']]
-const TABS = [['peta', '🗺 Peta'], ['tour', '🚶 Tur'], ['paspor', '🎫 Paspor'], ['eco', '🌿 Lingkungan'], ['lokal', '🛍️ Ekonomi'], ['sejarah', '📜 Sejarah'], ['drone', '🚁 Dari Udara'], ['credit', '✦ Credit']]
-const HASH_VIEWS = ['sejarah', 'drone', 'paspor', 'eco', 'lokal', 'credit']
+const TABS = [['peta', '🗺 Peta'], ['tour', '🚶 Tur'], ['paspor', '🎫 Paspor'], ['eco', '🌿 Lingkungan'], ['lokal', '🛍️ Ekonomi'], ['transport', '🚌 Transportasi'], ['sejarah', '📜 Sejarah'], ['drone', '🚁 Dari Udara'], ['credit', '✦ Credit']]
+const HASH_VIEWS = ['transport', 'sejarah', 'drone', 'paspor', 'eco', 'lokal', 'credit']
 const GREEN = [['🥤', 'Membawa botol minum isi ulang'], ['🚯', 'Membuang sampah pada tempat yang tersedia'], ['♻️', 'Memilah sampah organik dan anorganik jika fasilitas tersedia'], ['🚶', 'Berjalan kaki atau menggunakan becak motor'], ['🛍️', 'Menggunakan layanan usaha masyarakat setempat']]
 const DEFAULT_SAY = 'Pilih nomor pada peta untuk membuka informasi setiap titik. Penanda berwarna kuning menunjukkan tujuan berikutnya.'
 const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
@@ -153,6 +154,21 @@ function Feedback({ s, sent, onSent, toast, user, onRequireLogin }) {
     </div>
   )
 }
+const TRANSPORT = [
+  ['Bus umum', 'Berangkat dari Terminal Pinang Baris, Medan. Cari bus jurusan Pangkalan Brandan atau Pangkalan Susu yang melewati Tanjung Pura. Sampaikan kepada pengemudi bahwa tujuan turun adalah Masjid Azizi atau pusat Tanjung Pura.'],
+  ['Travel', 'Pesan travel rute Medan–Tanjung Pura. Agen lokal yang tercatat antara lain CV. Fariz Travel dan CV. Pelangi. Konfirmasi jadwal, titik jemput, dan tarif terlebih dahulu.'],
+  ['Kendaraan pribadi', 'Ikuti jalur Medan–Binjai–Stabat–Tanjung Pura. Alternatifnya, gunakan Tol Binjai–Langsa, keluar di Gerbang Tol Tanjung Pura, lalu lanjutkan ke pusat kota.'],
+  ['Sepeda motor', 'Ikuti rute jalan utama dari Medan menuju Tanjung Pura. Cocok untuk pengunjung yang ingin fleksibel menjelajahi kawasan.'],
+]
+
+function DaftarUmkm({ ids, onLihat }) {
+  return ids.map((k) => (
+    <p key={k} style={{ margin: '6px 0 0' }}>
+      <button type="button" className="umkm-link" onClick={() => onLihat(k)}>📍 {UMKM[k].nama}</button>: {UMKM[k].produk} ({UMKM[k].alamat})
+    </p>
+  ))
+}
+
 export default function App() {
   const [view, setView] = useState('peta')
   const [cur, setCur] = useState(0)
@@ -255,6 +271,17 @@ const handleLogout = async () => {
     if (v !== 'peta') setSheetIdx(null)
     if (v !== 'tour') { stopSpeak(); setTalk(false) }
   }, [])
+
+  const [fokus, setFokus] = useState(null)
+  const [pratinjau, setPratinjau] = useState(null)
+  const lihatUmkm = (k) => {
+    if (!UMKM[k].pos) { setPratinjau(k); return }
+    closeSheet()
+    show('peta')
+    setHash('peta')
+    setFokus({ k, t: Date.now() })
+    setTimeout(() => document.getElementById('map')?.scrollIntoView({ behavior: 'smooth' }), 0)
+  }
 
   const openSheet = (i) => {
     setSheetIdx(i)
@@ -552,7 +579,7 @@ if (!profile) {
             <button className={filter === 'h' ? 'on' : ''} onClick={() => { setFilter('h'); closeSheet() }}>🕌 Pusaka</button>
           </div>
           <div className="map" id="map">
-            <MapView stops={S} visited={visited} nx={nx} sheetIdx={sheetIdx} filter={filter}
+            <MapView stops={S} visited={visited} nx={nx} sheetIdx={sheetIdx} filter={filter} fokus={fokus}
               onSelect={openSheet} onClose={closeSheet}
               onEco={() => { show('eco'); setHash('eco') }} />
           </div>
@@ -609,7 +636,7 @@ if (!profile) {
             </div>
             {s.env && <div className="envc eco"><span className="ic">{s.env[0]}</span><div><b>Temuan lingkungan: {s.env[1]}</b>{s.env[2]}</div></div>}
             {s.eco_node && <div className="envc node"><span className="ic">♻️</span><div><b>Rencana Heritage Eco-Node</b>Rencana fasilitas meliputi tempat pemilahan sampah, penunjuk arah, kode QR informasi, dan media edukasi lingkungan.</div></div>}
-            {s.local && <div className="envc loc"><span className="ic">🛍️</span><div><b>Aktivitas ekonomi sekitar</b>{s.local}</div></div>}
+            {(s.local || umkmTitik(s.id).length > 0) && <div className="envc loc"><span className="ic">🛍️</span><div><b>Mampir di sini</b>{s.local}<DaftarUmkm ids={umkmTitik(s.id)} onLihat={lihatUmkm} /></div></div>}
             {s.tip && <div className="envc tip"><span className="ic">🌱</span><div><b>Panduan kunjungan</b>{s.tip}</div></div>}
 <Feedback
   s={s}
@@ -668,7 +695,16 @@ if (!profile) {
             <div className="card2"><h4>🛺 Becak motor</h4><p>Becak motor merupakan salah satu moda transportasi yang dapat digunakan untuk menjangkau titik yang berjauhan, termasuk SMPN 1 Tanjung Pura dan RS Umum Tanjung Pura.</p></div>
             <div className="card2"><h4>🏬 Pasar Tradisional Tanjung Pura</h4><p>Salah satu lokasi kegiatan perdagangan harian masyarakat di Tanjung Pura.</p></div>
           </div>
-          <p className="note">Daftar usaha mitra (pilot partners) sedang dipetakan tim Teknik Industri dan akan ditambahkan.</p>
+          <h3>UMKM di sekitar fasilitas umum</h3>
+          {Object.entries(FASILITAS).map(([n, f]) => <details key={n}><summary>{n}. {f.nama}</summary><DaftarUmkm ids={f.umkm} onLihat={lihatUmkm} /></details>)}
+        </section>
+
+        {/* TRANSPORTASI */}
+        <section className={'view' + (view === 'transport' ? ' on' : '')} id="v-transport">
+          <h3>🚌 Menuju Tanjung Pura</h3>
+          <div className="cards">
+            {TRANSPORT.map(([j, p]) => <div className="card2" key={j}><h4>{j}</h4><p>{p}</p></div>)}
+          </div>
         </section>
 
         {/* SEJARAH */}
@@ -756,6 +792,17 @@ if (!profile) {
         </footer>
       </main>
 
+      {pratinjau && (
+        <div className="umkm-modal" role="dialog" aria-label={UMKM[pratinjau].nama} onClick={() => setPratinjau(null)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="umkm-tutup" onClick={() => setPratinjau(null)}>× Tutup</button>
+            <b>{UMKM[pratinjau].nama}</b>
+            <iframe title={'Lokasi ' + UMKM[pratinjau].nama} loading="lazy"
+              src={'https://maps.google.com/maps?z=17&output=embed&q=' + encodeURIComponent(UMKM[pratinjau].nama + ', ' + UMKM[pratinjau].alamat + ', Tanjung Pura, Langkat')} />
+          </div>
+        </div>
+      )}
+
       <div className={'sheet' + (sh ? ' on' : '')}>
         <div className="in">
           <button className="x" aria-label="Tutup" onClick={closeSheet}>×</button>
@@ -764,6 +811,8 @@ if (!profile) {
             <div>
               <h4>{sh.icon + ' ' + sh.no + '. ' + sh.name}</h4>
               <p>{sh.say}</p>
+              {sh.env && <div className="envc eco"><span className="ic">{sh.env[0]}</span><div><b>Kondisi lingkungan: {sh.env[1]}</b>{sh.env[2]}</div></div>}
+              {(sh.local || umkmTitik(sh.id).length > 0) && <div className="envc loc"><span className="ic">🛍️</span><div><b>Mampir di sini</b>{sh.local}<DaftarUmkm ids={umkmTitik(sh.id)} onLihat={lihatUmkm} /></div></div>}
               <div className="btns">
                 <button className="bt p" onClick={() => openDetail(sheetIdx)}>Buka informasi ›</button>
                 <a className="bt s" href={sh.maps} target="_blank" rel="noopener noreferrer">📍 Maps</a>
