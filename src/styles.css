@@ -979,3 +979,64 @@ nav.tabs button{flex:1 0 auto;text-align:center}
 .umkm-modal>div{background:#fff;color:#222;border-radius:14px;padding:12px;width:100%;max-width:640px}
 .umkm-modal iframe{width:100%;height:60vh;border:0;border-radius:10px;margin-top:8px;display:block}
 .umkm-tutup{float:right;border:0;background:none;cursor:pointer;font:inherit}
+/* ===== Laman depan tidak boleh di-scroll ===== */
+html.no-scroll,
+html.no-scroll body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding-bottom: 0;
+}
+
+.auth-gate {
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto; /* hanya aktif kalau layar sangat pendek, supaya form tetap terjangkau */
+  overscroll-behavior: contain;
+  align-content: safe center;
+}
+
+.wel {
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+/* Dekorasi yang menjulur keluar layar tidak boleh menambah area scroll */
+.auth-gate-decoration { position: fixed; }
+
+/* Gerbang daftar di HP: dipadatkan supaya muat satu layar */
+@media (max-width: 760px) {
+  .auth-gate { padding: 14px 16px 10px; }
+  .auth-gate-shell { gap: 12px; }
+  .auth-gate-story { padding: 0; }
+  .auth-gate-mark { width: 34px; height: 34px; font-size: 10px; }
+  .auth-gate-overline { margin: 12px 0 8px; }
+  .auth-gate-story h1 { font-size: clamp(34px, 9.5vw, 46px); }
+  .auth-gate-story h1 em { margin-top: 2px; }
+  .auth-gate-description { margin-top: 8px; font-size: 11px; line-height: 1.5; }
+  .auth-gate-facts { margin-top: 10px; }
+  .auth-register-card { padding: 16px; }
+  .auth-register-kicker { margin-bottom: 4px; }
+  .auth-register-card h2 { margin-bottom: 8px; font-size: 20px; }
+  .auth-register-card > p { margin-bottom: 10px; font-size: 11px; line-height: 1.5; }
+  .auth-register-card input { padding: 10px 12px; }
+  .auth-register-submit { margin-top: 10px; padding: 11px 14px; }
+  .auth-gate-footer { margin-top: 8px; }
+}
+
+/* HP berlayar pendek: sembunyikan teks penjelas supaya tetap muat */
+@media (max-width: 760px) and (max-height: 760px) {
+  .auth-register-card > p,
+  .auth-gate-description,
+  .auth-gate-footer { display: none; }
+}
+.auth-gate-mark,
+.wel-brand-mark { overflow: hidden; }
+.wel-brand-mark { background: #fff1dc; }
+.usu-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 12%;
+  object-fit: contain;
+}

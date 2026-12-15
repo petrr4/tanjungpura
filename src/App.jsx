@@ -22,7 +22,12 @@ const store = {
 }
 const setHash = (h) => { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h) }
 const hideBroken = (e) => { e.currentTarget.style.display = 'none' }
-
+const USU_LOGO = 'https://www.usu.ac.id/images/compressed/logos/logo-usu.svg?q=75&w=512'
+function UsuLogo() {
+  const [gagal, setGagal] = useState(false)
+  if (gagal) return 'USU'
+  return <img className="usu-logo-img" src={USU_LOGO} alt="Logo Universitas Sumatera Utara" onError={() => setGagal(true)} />
+}
 function stopSpeak() { if (canSpeak) try { speechSynthesis.cancel() } catch { /* abaikan */ } }
 function speak(text, setTalk, onFail) {
   if (!canSpeak) return
@@ -343,7 +348,12 @@ const handleLogout = async () => {
   }, [view])
 
   useEffect(() => { if (canSpeak) try { speechSynthesis.getVoices() } catch { /* abaikan */ } }, [])
-
+  // kunci scroll halaman selama laman depan tampil (loading, gerbang daftar, poster pembuka)
+  const frontPage = authLoading || !profile || wel
+  useEffect(() => {
+    document.documentElement.classList.toggle('no-scroll', frontPage)
+    return () => document.documentElement.classList.remove('no-scroll')
+  }, [frontPage])
   const go = (id) => {
     if (id === 'RUKO') id = S.find((s) => s.name.startsWith('Pertokoan')).id
     const i = S.findIndex((s) => s.id === id)
@@ -382,8 +392,7 @@ if (authLoading) {
   return (
     <main className="auth-gate auth-gate-loading">
       <div className="auth-loading-card">
-        <span className="auth-gate-mark">USU</span>
-        <span className="auth-gate-kicker">
+        <span className="auth-gate-mark"><UsuLogo /></span>        <span className="auth-gate-kicker">
           TANJUNG PURA HERITAGE ECO-TRAIL
         </span>
         <h1>Menyiapkan perjalanan...</h1>
@@ -404,7 +413,7 @@ if (!profile) {
 
         <section className="auth-gate-story">
           <div className="auth-gate-brand">
-            <span className="auth-gate-mark">USU</span>
+            <span className="auth-gate-mark"><UsuLogo /></span>
             <span>UNIVERSITAS SUMATERA UTARA</span>
           </div>
 
