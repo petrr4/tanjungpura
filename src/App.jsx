@@ -582,23 +582,19 @@ if (!profile) {
               </div>
             </Bubble>
             {cnt > 0 && <><div className={'gal' + (cnt === 1 ? ' one' : '')}>{med}</div>{s.cap && <p className="cap">{s.cap}{cnt > 1 ? ' · geser untuk foto/video lain ›' : ''}</p>}</>}
-            <section className="archive-card" aria-label={'Foto tempo dulu ' + s.name}>
-              <div className="archive-head">
-                <span className="archive-symbol" aria-hidden="true">▤</span>
-                <div><h3>Foto tempo dulu</h3><p>Dokumentasi arsip historis untuk lokasi ini.</p></div>
-              </div>
-              {s.archive?.src ? (
+            {s.archive?.src && (
+              <section className="archive-card" aria-label={'Foto tempo dulu ' + s.name}>
+                <div className="archive-head">
+                  <span className="archive-symbol" aria-hidden="true">▤</span>
+                  <div><h3>Foto tempo dulu</h3><p>Dokumentasi arsip historis untuk lokasi ini.</p></div>
+                </div>
                 <figure className="archive-figure">
                   <img src={s.archive.src} alt={s.archive.caption || ('Foto arsip ' + s.name)} loading="lazy" onError={hideBroken} />
                   {s.archive.caption && <figcaption>{s.archive.caption}</figcaption>}
                   {s.archive.source && <p className="archive-source">Sumber: {s.archive.source}</p>}
                 </figure>
-              ) : (
-                <div className="archive-placeholder" role="img" aria-label="Slot foto arsip belum diisi">
-                  <span aria-hidden="true">▧</span><small>Foto arsip belum ditambahkan</small>
-                </div>
-              )}
-            </section>
+              </section>
+            )}
             <details className="more" open={!(s.body.length > 1 || s.status)}>
               <summary>Informasi selengkapnya</summary>
               {s.body.map((p, k) => <p key={k}>{p}</p>)}

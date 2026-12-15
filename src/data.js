@@ -20,7 +20,7 @@ export const D = {
    ],
    "vids": [],
    "cap": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "archive": { "src": "media/azizidulu.jpeg", "caption": "Masjid Azizi Tahun 1921", "source": "" },
    "body": [
     "Pembangunan Masjid Azizi dirintis pada 1899 pada masa Sultan Musa dan diselesaikan serta diresmikan pada 13 Juni 1902 pada masa Sultan Abdul Aziz. Perancang bangunannya tercatat bernama G.D. Langereis.",
     "Bahan bangunan didatangkan dari Singapura dan Malaysia melalui jalur Sungai Batang Serangan.",
@@ -55,7 +55,7 @@ export const D = {
    ],
    "vids": [],
    "cap": "Gerbang Yayasan Jam'iyah Mahmudiyah",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "archive": { "src": "media/madrasahdulu.png", "caption": "Madrasah Al-Aziziyah Tanjung Pura (arsip 1920-an", "source": "ResearchGate" },
    "body": [
     "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah merupakan bagian dari kawasan pendidikan Islam di Tanjung Pura.",
     "Catatan SIGARDA Sumatera Utara menyebut lembaga ini masih digunakan sebagai sekolah."
@@ -88,7 +88,7 @@ export const D = {
    ],
    "vids": [],
    "cap": "Bekas Kolam Raja dari udara (drone, 3 Okt 2026)",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "archive": { "src": "media/kolamraja.png", "caption": "", "source": "" },
    "body": [
     "Sultan Musa memindahkan pusat pemerintahan dari Gebang ke Kampung Dalam, Tanjung Pura, pada 1862. Kolam Kesultanan dibangun pada masa pemerintahannya sebagai tempat mandi dan rekreasi keluarga kesultanan.",
     "Kolam tersebut berada di depan istana pertama Sultan Musa dan kemudian diperluas pada masa Sultan Abdul Aziz.",
@@ -122,8 +122,7 @@ export const D = {
     "media/rumah_ok_nurdin.jpg"
    ],
    "vids": [],
-   "cap": "Rumah Datuk O.K. M. Nurdin (dokumentasi tim)",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "cap": "Rumah Datuk O.K. M. Nurdin",
    "body": [
     "Rumah ini tercatat sebagai salah satu bangunan lama dalam inventaris aset pusaka kawasan Tanjung Pura.",
     "Rumah kayu ini memiliki jendela krepyak dan lubang angin berukir.",
@@ -156,7 +155,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "Rumah Pengawal Istana dari udara (drone, 3 Okt 2026)",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Rumah Pengawal Istana berada di kawasan yang tercatat sebagai bagian dari lingkungan kompleks istana Kesultanan Langkat.",
     "Rumah panggung kayu tersebut masih berdiri.",
@@ -189,7 +187,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "Rumah Kepala Pengawal Istana",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Bangunan ini memiliki dua lantai, dinding kayu berwarna gelap, kolong berwarna kuning, dan dua tangga. Lokasinya berada di kawasan kompleks istana Kesultanan Langkat.",
    ],
@@ -223,7 +220,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "Koridor ruko lama, dari jalan dan dari udara",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Koridor Pecinan memiliki sekitar 200 unit ruko lama. Bangunan-bangunan tersebut digunakan untuk kegiatan perdagangan dan usaha masyarakat."
    ],
@@ -255,7 +251,7 @@ export const D = {
    ],
    "vids": [],
    "cap": "Klenteng dari udara (drone, 3 Okt 2026)",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "archive": { "src": "media/klenteng.png", "caption": "Klenteng Tionghoa Tahun 1910", "source": "KITLV 117719" },
    "body": [
     "Klenteng ini terletak di Koridor Pecinan. ",
    ],
@@ -287,7 +283,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "SMPN 1 Tanjung Pura dari udara (drone, 3 Okt 2026)",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Informasi mengenai riwayat bangunan sekolah ini masih dilengkapi.",
    ],
@@ -319,7 +314,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "RS Umum Tanjung Pura dari udara (drone, 3 Okt 2026)",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "RS Umum Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Dari udara terlihat tata massa bangunan dengan taman dalam yang simetris.",
    ],
@@ -351,7 +345,6 @@ export const D = {
    ],
    "vids": [],
    "cap": "Rumah Tengku Amir Hamzah",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Tengku Amir Hamzah merupakan penyair Pujangga Baru dan Pahlawan Nasional yang lahir di Tanjung Pura. Makamnya berada di kompleks Masjid Azizi.",
     "Rumahnya berupa bangunan dua lantai bergaya kolonial dengan jendela krepyak hijau toska dan kolong beratap lengkung.",
@@ -382,7 +375,6 @@ export const D = {
    "imgs": [],
    "vids": [],
    "cap": "",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Rumah ini tercatat sebagai salah satu bangunan lama dalam inventaris aset pusaka kawasan Tanjung Pura.",
    ],
@@ -415,7 +407,7 @@ export const D = {
    ],
    "vids": [],
    "cap": "Arsip Istana Darul Aman, sekitar 1880 (KITLV), dan Roemah Adab Melajoe Langkat di kawasan tapak istana kini ",
-   "archive": { "src": "", "caption": "", "source": "" },
+   "archive": { "src": "media/daruldulu.jpeg", "caption": "Istana Darul Aman Tahun 1930", "source": "" },
    "body": [
     "Kawasan ini mencakup bekas tapak kompleks istana Kesultanan Langkat. Catatan SIGARDA Sumatera Utara menempatkan Rumah Putih di sebelah selatan Masjid Azizi, Darul Aman di sebelah utara, serta Darussalam atau Darul Makmur di sebelah barat laut.",
     "Bangunan istana mengalami kehancuran dalam peristiwa Revolusi Sosial 1946. Keberadaan kompleks istana saat ini ditelusuri melalui bekas tapak dan dokumentasi sejarah."
@@ -453,7 +445,6 @@ export const D = {
     }
    ],
    "cap": "Museum Daerah Kabupaten Langkat",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Pada masa Kesultanan Langkat, Gedung Kerapatan berfungsi sebagai kantor kerapatan dan pengadilan kesultanan.",
     "Saat banjir besar melanda Tanjung Pura pada 1973, gedung ini digunakan sementara sebagai pusat kesehatan masyarakat karena fasilitas kesehatan lain terendam.",
@@ -485,7 +476,6 @@ export const D = {
    "imgs": [],
    "vids": [],
    "cap": "",
-   "archive": { "src": "", "caption": "", "source": "" },
    "body": [
     "Penjara Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan.",
    ],

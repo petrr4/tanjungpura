@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "media": "node scripts/unduh-media.mjs",
+    "predev": "npm run media",
     "dev": "vite",
+    "prebuild": "npm run media",
     "build": "vite build",
     "preview": "vite preview"
   },
