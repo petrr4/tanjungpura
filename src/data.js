@@ -85,7 +85,7 @@ export const D = {
     "media/drone_0751.jpg"
    ],
    "vids": [],
-   "cap": "Bekas Kolam Raja dari udara (drone, 3 Okt 2026)",
+   "cap": "Bekas Kolam Raja.",
    "archive": { "src": "media/kolamraja.png", "caption": "", "source": "" },
    "body": [
     "Sultan Musa memindahkan pusat pemerintahan dari Gebang ke Kampung Dalam, Tanjung Pura, pada 1862. Kolam Kesultanan dibangun pada masa pemerintahannya sebagai tempat mandi dan rekreasi keluarga kesultanan.",
@@ -97,7 +97,7 @@ export const D = {
    "approx": true,
    "icon": "💧",
    "say": "Kolam Kesultanan dibangun pada masa Sultan Musa sebagai tempat mandi dan rekreasi keluarga kesultanan. Kolam itu kemudian diperluas pada masa Sultan Abdul Aziz. Bekas lokasinya kini berupa lahan terbuka berpagar.",
-   "env": ["🟡", "Perlu perhatian", "Dari foto drone terlihat sampah menumpuk di sisi pagar lahan bekas kolam."],
+   "env": ["🟡", "Perlu perhatian", "Terlihat sampah menumpuk di sisi pagar lahan bekas kolam."],
    "local": null,
    "tip": "Rute ini dapat ditempuh dengan berjalan kaki atau menggunakan becak motor.",
    "eco_node": false
@@ -128,7 +128,7 @@ export const D = {
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89233,98.42210",
    "approx": true,
    "icon": "🏠",
-   "say": "Rumah Datuk O.K. M. Nurdin merupakan bangunan kayu dengan jendela krepyak dan lubang angin berukir. Informasi mengenai riwayat bangunan ini masih dalam proses pendataan.",
+   "say": "Rumah Datuk O.K. M. Nurdin merupakan bangunan kayu dengan jendela krepyak dan lubang angin berukir. ",
    "env": null,
    "local": null,
    "tip": "Hindari tindakan yang dapat merusak bagian fisik bangunan pusaka, termasuk mencoret atau memanjat.",
@@ -150,7 +150,7 @@ export const D = {
     "media/drone_pengawal.jpg"
    ],
    "vids": [],
-   "cap": "Rumah Pengawal Istana dari udara (drone, 3 Okt 2026)",
+   "cap": "Rumah Pengawal Istana.",
    "body": [
     "Rumah Pengawal Istana berada di kawasan yang tercatat sebagai bagian dari lingkungan kompleks istana Kesultanan Langkat.",
     "Rumah panggung kayu tersebut masih berdiri.",
@@ -244,7 +244,7 @@ export const D = {
     "media/drone_klenteng.jpg"
    ],
    "vids": [],
-   "cap": "Klenteng dari udara (drone, 3 Okt 2026)",
+   "cap": "Klenteng.",
    "archive": { "src": "media/klenteng.png", "caption": "Klenteng Tionghoa Tahun 1910", "source": "KITLV 117719" },
    "body": [
     "Klenteng ini terletak di Koridor Pecinan. ",
@@ -273,12 +273,12 @@ export const D = {
    "dist": 433,
    "walk": 6,
    "imgs": [
-    "media/drone_smpn1.jpg"
+    "media/smp.jpeg"
    ],
    "vids": [],
-   "cap": "SMPN 1 Tanjung Pura dari udara (drone, 3 Okt 2026)",
+   "cap": "SMPN 1 Tanjung Pura.",
    "body": [
-    "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Informasi mengenai riwayat bangunan sekolah ini masih dilengkapi.",
+    "SMPN 1 Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan.",
    ],
    "status": "",
    "sekitar": "",
@@ -304,10 +304,10 @@ export const D = {
    "dist": 885,
    "walk": 13,
    "imgs": [
-    "media/drone_0761.jpg"
+    "media/rs.jpeg"
    ],
    "vids": [],
-   "cap": "RS Umum Tanjung Pura dari udara (drone, 3 Okt 2026)",
+   "cap": "RS Umum Tanjung Pura dari depan.",
    "body": [
     "RS Umum Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Dari udara terlihat tata massa bangunan dengan taman dalam yang simetris.",
    ],
@@ -323,40 +323,8 @@ export const D = {
    "eco_node": false
   },
   {
-   "id": "titik-11",
-   "no": "11",
-   "name": "Rumah Tengku Amir Hamzah",
-   "kind": "H",
-   "pos": [
-    76.24,
-    56.59
-   ],
-   "stay": 10,
-   "dist": 97,
-   "walk": 1,
-   "imgs": [
-    "media/rumah_amir_hamzah.jpg"
-   ],
-   "vids": [],
-   "cap": "Rumah Tengku Amir Hamzah",
-   "body": [
-    "Tengku Amir Hamzah merupakan penyair Pujangga Baru dan Pahlawan Nasional yang lahir di Tanjung Pura. Makamnya berada di kompleks Masjid Azizi.",
-    "Rumahnya berupa bangunan dua lantai bergaya kolonial dengan jendela krepyak hijau toska dan kolong beratap lengkung.",
-   ],
-   "status": "",
-   "sekitar": "",
-   "maps": "https://www.google.com/maps/search/?api=1&query=3.89531,98.42578",
-   "approx": true,
-   "icon": "✍️",
-   "say": "Rumah ini dikaitkan dengan Tengku Amir Hamzah, penyair Pujangga Baru dan Pahlawan Nasional yang lahir di Tanjung Pura. Bangunan ini memiliki jendela krepyak berwarna hijau toska dan kolong beratap lengkung.",
-   "env": null,
-   "local": null,
-   "tip": "Hindari tindakan yang dapat merusak bagian fisik bangunan pusaka, termasuk mencoret atau memanjat.",
-   "eco_node": false
-  },
-  {
    "id": "titik-12",
-   "no": "12",
+   "no": "11",
    "name": "Rumah Datuk Amar Setia Diraja",
    "kind": "H",
    "pos": [
@@ -366,7 +334,7 @@ export const D = {
    "stay": 5,
    "dist": 66,
    "walk": 1,
-   "imgs": [],
+   "imgs": ["media/amar.jpeg"],
    "vids": [],
    "cap": "",
    "body": [
@@ -385,7 +353,7 @@ export const D = {
   },
   {
    "id": "titik-13",
-   "no": "13",
+   "no": "12",
    "name": "Tapak Istana Darul Aman dan Darul Salam",
    "kind": "H",
    "pos": [
@@ -396,8 +364,7 @@ export const D = {
    "dist": 164,
    "walk": 2,
    "imgs": [
-    "media/titik-13-1.jpg",
-    "media/roemah_adab.jpg"
+    "media/titik-13-1.jpg"
    ],
    "vids": [],
    "cap": "Arsip Istana Darul Aman, sekitar 1880 (KITLV), dan Roemah Adab Melajoe Langkat di kawasan tapak istana kini ",
@@ -419,7 +386,7 @@ export const D = {
   },
   {
    "id": "titik-14",
-   "no": "14",
+   "no": "13",
    "name": "Gedung Kerapatan (Museum Daerah Langkat)",
    "kind": "H",
    "pos": [
@@ -457,7 +424,7 @@ export const D = {
   },
   {
    "id": "titik-15",
-   "no": "15",
+   "no": "14",
    "name": "Penjara Tanjung Pura",
    "kind": "H",
    "pos": [
@@ -467,7 +434,7 @@ export const D = {
    "stay": 5,
    "dist": 277,
    "walk": 4,
-   "imgs": [],
+   "imgs": ["media/penjara.png"],
    "vids": [],
    "cap": "",
    "body": [
@@ -478,7 +445,7 @@ export const D = {
    "maps": "https://www.google.com/maps/search/?api=1&query=3.89199,98.42616",
    "approx": true,
    "icon": "🧱",
-   "say": "Penjara Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan. Informasi mengenai riwayat bangunan ini masih dalam proses pendataan. Lokasi ini merupakan titik terakhir dalam rute.",
+   "say": "Penjara Tanjung Pura tercatat sebagai salah satu aset pusaka kawasan.  Lokasi ini merupakan titik terakhir dalam rute.",
    "env": null,
    "local": null,
    "tip": "Pengunjung dapat menggunakan botol minum isi ulang selama kegiatan kunjungan.",
