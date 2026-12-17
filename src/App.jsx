@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot.jsx'
 import Transport from './Transport.jsx'
-import Ekonomi from './Ekonomi.jsx'
+import Ekonomi from './ekonomi.jsx'
 import { startMusic, stopMusic } from './music.js'
 import { D } from './data.js'
 import MapView from './MapView.jsx'
