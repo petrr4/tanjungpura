@@ -1040,3 +1040,5 @@ html.no-scroll body {
   padding: 12%;
   object-fit: contain;
 }
+.kendaraan{display:block;width:100%;max-width:220px;margin:0 auto 8px}
+.musik-btn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:900;border:2px solid var(--m);background:#fff;color:var(--m);border-radius:99px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}

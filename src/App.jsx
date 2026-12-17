@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot.jsx'
+import Transport from './Transport.jsx'
+import { startMusic, stopMusic } from './music.js'
 import { D } from './data.js'
 import MapView from './MapView.jsx'
 import { UMKM, FASILITAS, umkmTitik, linkMaps } from './umkm.js'
@@ -164,6 +166,7 @@ const TRANSPORT = [
   ['Travel', 'Pesan travel rute Medan–Tanjung Pura. Agen lokal yang tercatat antara lain CV. Fariz Travel dan CV. Pelangi. Konfirmasi jadwal, titik jemput, dan tarif terlebih dahulu.'],
   ['Kendaraan pribadi', 'Ikuti jalur Medan–Binjai–Stabat–Tanjung Pura. Alternatifnya, gunakan Tol Binjai–Langsa, keluar di Gerbang Tol Tanjung Pura, lalu lanjutkan ke pusat kota.'],
   ['Sepeda motor', 'Ikuti rute jalan utama dari Medan menuju Tanjung Pura. Cocok untuk pengunjung yang ingin fleksibel menjelajahi kawasan.'],
+  ['Becak motor', 'Digunakan di dalam Tanjung Pura untuk menjangkau titik yang berjauhan, termasuk SMPN 1 Tanjung Pura dan RS Umum Tanjung Pura.'],
 ]
 
 function DaftarUmkm({ ids, onLihat }) {
@@ -179,10 +182,15 @@ export default function App() {
   const [cur, setCur] = useState(0)
   const [sheetIdx, setSheetIdx] = useState(null)
   const [filter, setFilter] = useState('all')
-  const [visited, setVisited] = useState(() => store.get('tp-visited', {}))
-  const [green, setGreen] = useState(() => store.get('tp-green', {}))
+  const [visited, setVisited] = useState({})
+  const [green, setGreen] = useState({})
   const [fbSent, setFbSent] = useState({})
   const { user, profile, loading: authLoading, busy: authBusy, error: authError, configured: supabaseConfigured, signIn, signOut, clearError } = useAuth()
+  const akun = profile?.email || ''
+useEffect(() => {
+  setVisited(akun ? store.get(`tp-visited:${akun}`, {}) : {})
+  setGreen(akun ? store.get(`tp-green:${akun}`, {}) : {})
+}, [akun])
   const [loginName, setLoginName] = useState('')
   const [loginEmail, setLoginEmail] = useState('')
   const [loginSubmitting, setLoginSubmitting] = useState(false)
@@ -348,12 +356,41 @@ const handleLogout = async () => {
   }, [view])
 
   useEffect(() => { if (canSpeak) try { speechSynthesis.getVoices() } catch { /* abaikan */ } }, [])
+  // musik latar: browser baru mengizinkan suara setelah ada sentuhan/klik
+  const [musik, setMusik] = useState(() => store.get('tp-musik', true))
+  useEffect(() => {
+    if (!musik) { stopMusic(); return }
+    const mulai = () => { if (!document.hidden) startMusic() }
+    const tampil = () => (document.hidden ? stopMusic() : mulai())
+    if (navigator.userActivation?.hasBeenActive) mulai()
+    window.addEventListener('click', mulai)
+    document.addEventListener('visibilitychange', tampil)
+    return () => { window.removeEventListener('click', mulai); document.removeEventListener('visibilitychange', tampil) }
+  }, [musik])
+  const gantiMusik = (e) => {
+    e.stopPropagation()
+    store.set('tp-musik', !musik); setMusik(!musik)
+    if (!musik) startMusic(); else stopMusic()
+  }
+
+  // Kak Pura menyapa dengan nama pengunjung
+  const nama = profile?.full_name?.trim().split(/\s+/)[0] || 'Sobat'
+  const sapaan = `Halo, ${nama}! Selamat datang di Tanjung Pura.`
+
   // kunci scroll halaman selama laman depan tampil (loading, gerbang daftar, poster pembuka)
   const frontPage = authLoading || !profile || wel
   useEffect(() => {
     document.documentElement.classList.toggle('no-scroll', frontPage)
     return () => document.documentElement.classList.remove('no-scroll')
   }, [frontPage])
+  useEffect(() => {
+    if (frontPage) return
+    const sapa = () => speak(`${sapaan} Saya Kak Pura, yang akan menemani perjalananmu.`, setTalk)
+    if (!canSpeak) return
+    if (navigator.userActivation?.hasBeenActive) { sapa(); return }
+    window.addEventListener('click', sapa, { once: true, capture: true })
+    return () => window.removeEventListener('click', sapa, { capture: true })
+  }, [frontPage, sapaan])
   const go = (id) => {
     if (id === 'RUKO') id = S.find((s) => s.name.startsWith('Pertokoan')).id
     const i = S.findIndex((s) => s.id === id)
@@ -581,7 +618,7 @@ if (!profile) {
       <main className="wrap">
         {/* PETA */}
         <section className={'view' + (view === 'peta' ? ' on' : '')} id="v-peta">
-          <Bubble text={mapSay} run={mapRun} skip={mapRun === 0} />
+          <Bubble text={`${sapaan} ${mapSay}`} run={mapRun} skip={mapRun === 0} talkExt={talk} />
           {nx >= 0 && <button className="cta" onClick={() => openDetail(nx)}>▶ Lanjut ke titik {S[nx].no}: {S[nx].name}</button>}
           <div className="chips">
             <button className={filter === 'all' ? 'on' : ''} onClick={() => { setFilter('all'); closeSheet() }}>Semua</button>
@@ -611,9 +648,9 @@ if (!profile) {
           <div key={s.id}>
             <div className="stepbar">Titik {cur + 1} dari {MAIN}<div className="tr"><i style={{ width: ((cur + 1) / MAIN) * 100 + '%' }} /></div></div>
             <div className="dhd"><div className={'bigic ' + s.kind.toLowerCase()}>{s.icon}</div><div><h2>{s.no}. {s.name}</h2><span className="tag h">Pusaka</span></div></div>
-            <Bubble text={s.say} run={rpt} talkExt={talk}>
+            <Bubble text={`${nama}, kita sekarang di titik ${s.no}. ${s.say}`} run={rpt} talkExt={talk}>
               <div className="ctl">
-                {canSpeak && <button className="pill" onClick={() => speak(s.say, setTalk, () => toast('Suara tidak tersedia di perangkat ini'))}>🔊 Dengarkan</button>}
+                {canSpeak && <button className="pill" onClick={() => speak(`${nama}, kita sekarang di titik ${s.no}. ${s.say}`, setTalk, () => toast('Suara tidak tersedia di perangkat ini'))}>🔊 Dengarkan</button>}
                 <button className="pill" onClick={() => { stopSpeak(); setTalk(false); setRpt((r) => r + 1) }}>↻ Ulangi</button>
               </div>
             </Bubble>
@@ -663,7 +700,7 @@ if (!profile) {
 
         {/* PASPOR */}
         <section className={'view' + (view === 'paspor' ? ' on' : '')} id="v-paspor">
-          <Bubble text={pasporSay} skip />
+          <Bubble text={`${nama}, ini paspormu. ${pasporSay}`} skip />
           <div className="stamps">
             {S.filter((p) => p.kind !== 'O').map((p, i) => (
               <button key={p.id} className={'stamp ' + (visited[p.id] ? 'on ' : '') + p.kind.toLowerCase()} onClick={() => openDetail(i)}>
@@ -674,7 +711,14 @@ if (!profile) {
               <span className="e">🌱</span><b>Jejak Hijau {gCount}/{GREEN.length}</b>
             </button>
           </div>
-          <button className="bt p" style={{ marginTop: 12 }} onClick={share}>📤 Bagikan progres</button>
+          <button className="bt p" style={{ marginTop: 12 }} onClick={share}>📤 Bagikan progres</button>{' '}
+          <button className="bt p" style={{ marginTop: 12 }} onClick={async () => {
+            try {
+              const { unduhPaspor } = await import('./pasporPdf.js')
+              unduhPaspor({ nama: profile.full_name.trim(), stops: S.filter((p) => p.kind !== 'O'), visited, total: MAIN, hijau: gCount, totalHijau: GREEN.length })
+              toast('📄 Paspor PDF diunduh')
+            } catch { toast('PDF gagal dibuat. Periksa koneksi lalu coba lagi.') }
+          }}>⬇️ Unduh PDF</button>
           <p className="note" style={{ marginTop: 12 }}>Stempel tercatat setelah tombol “Berikutnya” atau “Tandai dikunjungi” dipilih. Pilih stempel untuk membuka informasi lokasi terkait.</p>
         </section>
 
@@ -712,7 +756,7 @@ if (!profile) {
         <section className={'view' + (view === 'transport' ? ' on' : '')} id="v-transport">
           <h3>🚌 Menuju Tanjung Pura</h3>
           <div className="cards">
-            {TRANSPORT.map(([j, p]) => <div className="card2" key={j}><h4>{j}</h4><p>{p}</p></div>)}
+            {TRANSPORT.map(([j, p]) => <div className="card2" key={j}><Transport jenis={j} /><h4>{j}</h4><p>{p}</p></div>)}
           </div>
         </section>
 
@@ -889,6 +933,8 @@ if (!profile) {
           <span className="wel-side-note" aria-hidden="true">TANJUNG PURA — LANGKAT</span>
         </div>
       </div>
+
+      {!frontPage && <button type="button" className="musik-btn" onClick={gantiMusik} aria-pressed={musik} aria-label={musik ? 'Matikan musik' : 'Nyalakan musik'}>{musik ? '🔊' : '🔇'} Musik</button>}
 
       <div className={'toast' + (toastT ? ' on' : '')} role="status" aria-live="polite">{toastT}</div>
       <canvas id="cf" ref={cf} />
