@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot.jsx'
 import Transport from './Transport.jsx'
+import Ekonomi from './Ekonomi.jsx'
 import { startMusic, stopMusic } from './music.js'
 import { D } from './data.js'
 import MapView from './MapView.jsx'
@@ -724,7 +725,7 @@ if (!profile) {
 
         {/* ECO */}
         <section className={'view' + (view === 'eco' ? ' on' : '')} id="v-eco">
-          <div className="ecohero"><h3>🌿 Eco di Heritage Eco-Trail</h3><p>Bagian ini memuat hasil pengamatan lingkungan di sejumlah titik rute dan rencana pengembangan Heritage Eco-Node.</p></div>
+          <div className="ecohero"><h3>🌿 Eco di Heritage Eco-Trail</h3><p>Hasil pengamatan lingkungan di sejumlah titik rute dan rencana pengembangan Heritage Eco-Node.</p></div>
           <h3>Kondisi lingkungan di rute</h3>
           <div className="cards">
             {S.filter((p) => p.env).map((p) => (
@@ -740,13 +741,13 @@ if (!profile) {
 
         {/* LOKAL */}
         <section className={'view' + (view === 'lokal' ? ' on' : '')} id="v-lokal">
-          <div className="ecohero" style={{ background: 'linear-gradient(135deg,#E2702A,#a14d17)' }}><h3>🛍️ Ekonomi Lokal</h3><p>Bagian ini memuat informasi aktivitas perdagangan, usaha masyarakat, kuliner, dan transportasi di sekitar rute.</p></div>
+          <div className="ecohero" style={{ background: 'linear-gradient(135deg,#E2702A,#a14d17)' }}><h3>🛍️ Ekonomi Lokal</h3><p>Informasi aktivitas perdagangan, usaha masyarakat, kuliner, dan transportasi di sekitar rute.</p></div>
           <div className="cards">
-            <div className="card2"><h4>🧺 Pedagang sore di Masjid Azizi</h4><p>Pedagang kecil berjualan makanan ringan dan minuman di sekitar halaman masjid, terutama sore hari.</p><button className="bt s" onClick={() => go('titik-1')}>Titik terdekat: 1 ›</button></div>
-            <div className="card2"><h4>🏪 Koridor ruko lama</h4><p>Toko dan usaha keluarga di deretan ruko lama Pecinan.</p><button className="bt s" onClick={() => go('RUKO')}>Lihat titiknya ›</button></div>
-            <div className="card2"><h4>🍬 Kuliner khas</h4><p><b>Dodol pulut</b> (ketan, santan, gula merah, dibungkus daun pinang kering; sentra di Desa Paya Perupuk, Pematang Tengah, dan Serapuh Asli), <b>bubur pedas Melayu</b> (tradisi berbuka puasa), dan <b>soto udang</b>.</p></div>
-            <div className="card2"><h4>🛺 Becak motor</h4><p>Becak motor merupakan salah satu moda transportasi yang dapat digunakan untuk menjangkau titik yang berjauhan, termasuk SMPN 1 Tanjung Pura dan RS Umum Tanjung Pura.</p></div>
-            <div className="card2"><h4>🏬 Pasar Tradisional Tanjung Pura</h4><p>Salah satu lokasi kegiatan perdagangan harian masyarakat di Tanjung Pura.</p></div>
+            <div className="card2"><Ekonomi jenis="Pedagang sore" /><h4>🧺 Pedagang sore di Masjid Azizi</h4><p>Pedagang kecil berjualan makanan ringan dan minuman di sekitar halaman masjid, terutama sore hari.</p><button className="bt s" onClick={() => go('titik-1')}>Titik terdekat: 1 ›</button></div>
+            <div className="card2"><Ekonomi jenis="Koridor ruko lama" /><h4>🏪 Koridor ruko lama</h4><p>Toko dan usaha keluarga di deretan ruko lama Pecinan.</p><button className="bt s" onClick={() => go('RUKO')}>Lihat titiknya ›</button></div>
+            <div className="card2"><Ekonomi jenis="Kuliner khas" /><h4>🍬 Kuliner khas</h4><p><b>Dodol pulut</b> (ketan, santan, gula merah, dibungkus daun pinang kering; sentra di Desa Paya Perupuk, Pematang Tengah, dan Serapuh Asli), <b>bubur pedas Melayu</b> (tradisi berbuka puasa), dan <b>soto udang</b>.</p></div>
+            <div className="card2"><Ekonomi jenis="Becak motor" /><h4>🛺 Becak motor</h4><p>Becak motor merupakan salah satu moda transportasi yang dapat digunakan untuk menjangkau titik yang berjauhan, termasuk SMPN 1 Tanjung Pura dan RS Umum Tanjung Pura.</p></div>
+            <div className="card2"><Ekonomi jenis="Pasar Tradisional" /><h4>🏬 Pasar Tradisional Tanjung Pura</h4><p>Salah satu lokasi kegiatan perdagangan harian masyarakat di Tanjung Pura.</p></div>
           </div>
           <h3>UMKM di sekitar fasilitas umum</h3>
           {Object.entries(FASILITAS).map(([n, f]) => <details key={n}><summary>{n}. {f.nama}</summary><DaftarUmkm ids={f.umkm} onLihat={lihatUmkm} /></details>)}
@@ -828,15 +829,25 @@ if (!profile) {
         {/* DRONE */}
         <section className={'view' + (view === 'drone' ? ' on' : '')} id="v-drone">
           <h3 style={{ marginTop: 4 }}>Tanjung Pura dari udara</h3>
-          <div className="dgal">
-            {(D.drone.videos || []).map((v) => (
-              <figure key={v.src}><video src={v.src} controls muted playsInline preload="none" poster={v.poster || ''} onError={hideBroken} /><figcaption>{v.cap}{v.link && <> · <a href={'#' + v.link}>Lihat titik</a></>}</figcaption></figure>
-            ))}
-            {(D.drone.photos || []).map((p) => (
-              <figure key={p.src}><img src={p.src} alt={p.cap || 'Foto drone'} loading="lazy" onError={hideBroken} /><figcaption>{p.cap}{p.link && <> · <a href={'#' + p.link}>Lihat titik</a></>}</figcaption></figure>
-            ))}
-          </div>
-          <p className="note">{D.drone.note}</p>
+          {(D.drone.points || []).map((pt) => (
+            <div className="dpoint" key={pt.id} id={'drone-' + pt.id}>
+              <div className="dpoint-head">
+                <h4>{pt.name}</h4>
+                {pt.link && <a href={'#' + pt.link}>Lihat titik</a>}
+              </div>
+              <div className="dgal">
+                {pt.media.map((m) => (
+                  <figure key={m.src}>
+                    {m.type === 'video'
+                      ? <video src={m.src} controls muted playsInline preload="none" poster={m.poster || ''} onError={hideBroken} />
+                      : <img src={m.src} alt={m.cap || pt.name} loading="lazy" onError={hideBroken} />}
+                    {m.cap && <figcaption>{m.cap}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+          {D.drone.note && <p className="note">{D.drone.note}</p>}
         </section>
 
         <footer>

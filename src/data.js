@@ -576,59 +576,29 @@ export const D = {
   }
  ],
  "drone": {
-  "videos": [
-   {
-    "src": "media/drone_0744.mp4",
-    "poster": "media/drone_0744_poster.jpg",
-    "cap": "Museum Daerah (Gedung Kerapatan) dari udara",
-    "link": "titik-14"
-   },
-   {
-    "src": "media/drone_0755.mp4",
-    "poster": "media/drone_0755_poster.jpg",
-    "cap": "Permukiman dan jalan kota Tanjung Pura"
-   },
-   {
-    "src": "media/drone_0754.mp4",
-    "poster": "media/drone_0754_poster.jpg",
-    "cap": "Lanskap hijau di tepi kawasan"
-   }
-  ],
-  "photos": [
-   {
-    "src": "media/drone_0725.jpg",
-    "cap": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat",
-    "link": "titik-1"
-   },
-   {
-    "src": "media/drone_0761.jpg",
-    "cap": "RS Umum Tanjung Pura dari atas",
-    "link": "titik-10"
-   },
-   {
-    "src": "media/drone_ruko.jpg",
-    "cap": "Koridor ruko lama Pecinan",
-    "link": "titik-7"
-   },
-   {
-    "src": "media/drone_klenteng.jpg",
-    "cap": "Klenteng di Koridor Pecinan",
-    "link": "titik-8"
-   },
-   {
-    "src": "media/drone_0732.jpg",
-    "cap": "Kompleks sekolah di bagian utara kota"
-   },
-   {
-    "src": "media/drone_pengawal.jpg",
-    "cap": "Rumah Pengawal Istana",
-    "link": "titik-5"
-   },
-   {
-    "src": "media/drone_0751.jpg",
-    "cap": "Bekas Kolam Raja",
-    "link": "titik-3"
-   }
-  ],
+  "note": "",
+  "points": [
+   { "id": "titik-1", "name": "Masjid Azizi dan Kompleks Makam Kesultanan Langkat", "link": "titik-1", "media": [
+     { "type": "image", "src": "media/drone_0725.jpg", "cap": "Masjid Azizi dari udara" } ] },
+   { "id": "titik-3", "name": "Kolam Raja", "link": "titik-3", "media": [
+     { "type": "image", "src": "media/drone_0751.jpg", "cap": "Bekas Kolam Raja" } ] },
+   { "id": "titik-5", "name": "Rumah Pengawal Istana", "link": "titik-5", "media": [
+     { "type": "image", "src": "media/drone_pengawal.jpg", "cap": "Rumah Pengawal Istana" } ] },
+   { "id": "titik-7", "name": "Pertokoan Lama (Koridor Pecinan)", "link": "titik-7", "media": [
+     { "type": "image", "src": "media/drone_ruko.jpg", "cap": "Koridor ruko lama Pecinan" } ] },
+   { "id": "titik-8", "name": "Klenteng", "link": "titik-8", "media": [
+     { "type": "image", "src": "media/drone_klenteng.jpg", "cap": "Klenteng di Koridor Pecinan" } ] },
+   { "id": "titik-9", "name": "SMPN 1 Tanjung Pura", "link": "titik-9", "media": [
+     { "type": "image", "src": "media/drone_smpn1.jpg", "cap": "SMPN 1 Tanjung Pura" } ] },
+   { "id": "titik-10", "name": "RS Umum Tanjung Pura", "link": "titik-10", "media": [
+     { "type": "image", "src": "media/drone_0761.jpg", "cap": "RS Umum Tanjung Pura dari atas" } ] },
+   { "id": "titik-14", "name": "Gedung Kerapatan (Museum Daerah Langkat)", "link": "titik-14", "media": [
+     { "type": "video", "src": "media/drone_0744.mp4", "poster": "media/drone_0744_poster.jpg", "cap": "Museum Daerah dari udara" },
+     { "type": "video", "src": "media/drone_0745.mp4", "poster": "media/drone_0745_poster.jpg", "cap": "Museum Daerah, sudut lain" } ] },
+   { "id": "umum", "name": "Kawasan Tanjung Pura", "link": "", "media": [
+     { "type": "video", "src": "media/drone_0755.mp4", "poster": "media/drone_0755_poster.jpg", "cap": "Permukiman dan jalan kota Tanjung Pura" },
+     { "type": "video", "src": "media/drone_0754.mp4", "poster": "media/drone_0754_poster.jpg", "cap": "Lanskap hijau di tepi kawasan" },
+     { "type": "image", "src": "media/drone_0732.jpg", "cap": "Kompleks sekolah di bagian utara kota" } ] }
+  ]
  }
 }
