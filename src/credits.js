@@ -18,7 +18,6 @@ export const CREDITS = {
     { number: 10, name: 'Olfan Yamamoni Zendrato', nim: '240407008', studyProgram: 'Teknik Lingkungan' },
     { number: 11, name: 'Beatric Rosalina Butar - Butar', nim: '240407022', studyProgram: 'Teknik Lingkungan' },
     { number: 12, name: 'Nurhayati Marietta', nim: '240407065', studyProgram: 'Teknik Lingkungan' },
-    { number: 13, name: 'Nama Anggota ke-13', nim: 'NIM belum diisi', studyProgram: 'Program Studi belum diisi' },
   ],
   supervisor: {
     name: 'Isnen Fitri S.T., M.Eng., Ph.D.',
@@ -29,6 +28,6 @@ export const CREDITS = {
     description: 'Mitra kegiatan dan pengembangan program.',
   },
   developer: {
-    name: 'Nama Pengembang',
+    name: 'Petra Igor Keliat',
   },
 }

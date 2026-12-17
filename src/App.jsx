@@ -11,7 +11,7 @@ import { supabase } from './lib/supabase.js'
 
 const S = D.stops
 const MAIN = S.filter((s) => s.kind !== 'O').length
-const STATS = [['4,6 km', 'jarak'], ['15', 'titik'], ['±66 menit', 'jalan kaki'], ['±3,3 jam', 'total']]
+const STATS = [['4,6 km', 'jarak'], ['16', 'titik'], ['±66 menit', 'jalan kaki'], ['±3,8 jam', 'total']]
 const TABS = [['peta', '🗺 Peta'], ['tour', '🚶 Tur'], ['paspor', '🎫 Paspor'], ['eco', '🌿 Lingkungan'], ['lokal', '🛍️ Ekonomi'], ['transport', '🚌 Transportasi'], ['sejarah', '📜 Sejarah'], ['drone', '🚁 Dari Udara'], ['credit', '✦ Credit']]
 const HASH_VIEWS = ['transport', 'sejarah', 'drone', 'paspor', 'eco', 'lokal', 'credit']
 const GREEN = [['🥤', 'Membawa botol minum isi ulang'], ['🚯', 'Membuang sampah pada tempat yang tersedia'], ['♻️', 'Memilah sampah organik dan anorganik jika fasilitas tersedia'], ['🚶', 'Berjalan kaki atau menggunakan becak motor'], ['🛍️', 'Menggunakan layanan usaha masyarakat setempat']]
@@ -471,7 +471,7 @@ if (!profile) {
           </p>
 
           <div className="auth-gate-facts">
-            <span><b>15</b> titik warisan</span>
+            <span><b>16</b> titik warisan</span>
             <i>✳</i>
             <span><b>4,6 KM</b> jalur eksplorasi</span>
           </div>
@@ -577,7 +577,7 @@ if (!profile) {
             <div>
               <p className="kick">Digital Heritage Map · MBKM IINCO 2026</p>
               <h1>Tanjung Pura Heritage Eco-Trail</h1>
-              <p>Peta digital yang memuat informasi 15 titik pusaka, kondisi lingkungan, dan aktivitas ekonomi lokal di Tanjung Pura.</p>
+              <p>Peta digital yang memuat informasi 16 titik kunjungan, kondisi lingkungan, dan aktivitas ekonomi lokal di Tanjung Pura.</p>
             </div>
           </div>
           <div className="stats">{STATS.map(([b, l]) => <div key={l}><b>{b}</b><span>{l}</span></div>)}</div>
@@ -647,7 +647,7 @@ if (!profile) {
         <section className={'view' + (view === 'tour' ? ' on' : '')} id="v-tour">
           <div key={s.id}>
             <div className="stepbar">Titik {cur + 1} dari {MAIN}<div className="tr"><i style={{ width: ((cur + 1) / MAIN) * 100 + '%' }} /></div></div>
-            <div className="dhd"><div className={'bigic ' + s.kind.toLowerCase()}>{s.icon}</div><div><h2>{s.no}. {s.name}</h2><span className="tag h">Pusaka</span></div></div>
+            <div className="dhd"><div className={'bigic ' + s.kind.toLowerCase()}>{s.icon}</div><div><h2>{s.no}. {s.name}</h2><span className="tag h">{s.tag || 'Pusaka'}</span></div></div>
             <Bubble text={`${nama}, kita sekarang di titik ${s.no}. ${s.say}`} run={rpt} talkExt={talk}>
               <div className="ctl">
                 {canSpeak && <button className="pill" onClick={() => speak(`${nama}, kita sekarang di titik ${s.no}. ${s.say}`, setTalk, () => toast('Suara tidak tersedia di perangkat ini'))}>🔊 Dengarkan</button>}
@@ -841,7 +841,7 @@ if (!profile) {
         </section>
 
         <footer>
-          Tanjung Pura Heritage Eco-Trail · Tim MBKM IINCO · Fakultas Teknik, Universitas Sumatera Utara · 2026.<br />
+          Tanjung Pura Heritage Eco-Trail · Tim 5 MBKM IINCO · Fakultas Teknik, Universitas Sumatera Utara · 2026.<br />
         </footer>
       </main>
 
@@ -924,7 +924,7 @@ if (!profile) {
           </div>
 
           <div className="wel-bottomline">
-            <span><b>15</b> TITIK WARISAN</span>
+            <span><b>16</b> TITIK WARISAN</span>
             <span className="wel-bottom-sep">✳</span>
             <span><b>4,6 KM</b> JALUR EKSPLORASI</span>
             <span className="wel-bottom-sep">✳</span>

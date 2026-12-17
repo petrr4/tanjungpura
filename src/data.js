@@ -11,8 +11,8 @@ export const D = {
     80.98
    ],
    "stay": 20,
-   "dist": 209,
-   "walk": 3,
+   "dist": 51,
+   "walk": 1,
    "imgs": [
     "media/titik-1-1.jpg",
     "media/drone_0725.jpg",
@@ -37,8 +37,36 @@ export const D = {
    "eco_node": true
   },
   {
-   "id": "titik-2",
+   "id": "titik-17",
    "no": "2",
+   "name": "Taman Masjid Azizi + Balai Edukasi",
+   "kind": "H",
+   "tag": "Ruang Edukasi",
+   "stay": 15,
+   "dist": 158,
+   "walk": 2,
+   "imgs": [],
+   "vids": [],
+   "cap": "",
+   "body": [
+    "Taman Masjid Azizi dan Balai Edukasi berada di lingkungan Masjid Azizi. Taman ini dapat dimanfaatkan pengunjung untuk beristirahat sebelum melanjutkan perjalanan.",
+    "Balai Edukasi ditujukan sebagai tempat pengunjung memperoleh informasi mengenai sejarah kawasan Tanjung Pura dan pelestarian lingkungan.",
+    "Pengunjung diharapkan menjaga ketertiban, kebersihan, dan kesopanan selama berada di lingkungan masjid."
+   ],
+   "status": "",
+   "sekitar": "",
+   "maps": "https://www.google.com/maps/search/?api=1&query=3.892118,98.424163",
+   "approx": false,
+   "icon": "🌳",
+   "say": "Taman Masjid Azizi dan Balai Edukasi merupakan tempat beristirahat sekaligus memperoleh informasi mengenai sejarah dan lingkungan kawasan Tanjung Pura.",
+   "env": null,
+   "local": null,
+   "tip": "Jagalah kebersihan taman dan buanglah sampah pada tempat yang tersedia.",
+   "eco_node": false
+  },
+  {
+   "id": "titik-2",
+   "no": "3",
    "name": "Madrasah Al-Aziziyah Jam'iyah Mahmudiyah",
    "kind": "H",
    "pos": [
@@ -71,7 +99,7 @@ export const D = {
   },
   {
    "id": "titik-3",
-   "no": "3",
+   "no": "4",
    "name": "Kolam Raja",
    "kind": "H",
    "pos": [
@@ -104,7 +132,7 @@ export const D = {
   },
   {
    "id": "titik-4",
-   "no": "4",
+   "no": "5",
    "name": "Rumah Datuk O.K. M. Nurdin",
    "kind": "H",
    "pos": [
@@ -136,7 +164,7 @@ export const D = {
   },
   {
    "id": "titik-5",
-   "no": "5",
+   "no": "6",
    "name": "Rumah Pengawal Istana",
    "kind": "H",
    "pos": [
@@ -168,7 +196,7 @@ export const D = {
   },
   {
    "id": "titik-6",
-   "no": "6",
+   "no": "7",
    "name": "Rumah Kepala Pengawal Istana",
    "kind": "H",
    "pos": [
@@ -198,7 +226,7 @@ export const D = {
   },
   {
    "id": "titik-7",
-   "no": "7",
+   "no": "8",
    "name": "Pertokoan Lama (Koridor Pecinan)",
    "kind": "H",
    "pos": [
@@ -206,8 +234,8 @@ export const D = {
     54.77
    ],
    "stay": 10,
-   "dist": 449,
-   "walk": 7,
+   "dist": 114,
+   "walk": 2,
    "imgs": [
     "media/titik-7-1.jpg",
     "media/drone_ruko.jpg"
@@ -229,8 +257,36 @@ export const D = {
    "eco_node": false
   },
   {
+   "id": "titik-16",
+   "no": "9",
+   "name": "Pusat UMKM Tanjung Pura",
+   "kind": "H",
+   "tag": "UMKM",
+   "stay": 15,
+   "dist": 335,
+   "walk": 5,
+   "imgs": [],
+   "vids": [],
+   "cap": "",
+   "body": [
+    "Pusat UMKM Tanjung Pura merupakan tempat pengunjung mengenal produk usaha masyarakat setempat.",
+    "Kehadiran pusat ini diharapkan dapat membantu pelaku usaha memperkenalkan dan memasarkan produknya.",
+    "Dengan berbelanja di tempat ini, pengunjung turut mendukung perekonomian masyarakat Tanjung Pura."
+   ],
+   "status": "",
+   "sekitar": "",
+   "maps": "https://www.google.com/maps/search/?api=1&query=3.896440,98.421315",
+   "approx": false,
+   "icon": "🛍️",
+   "say": "Pusat UMKM Tanjung Pura merupakan tempat untuk mengenal dan membeli produk usaha masyarakat setempat.",
+   "env": null,
+   "local": null,
+   "tip": "Bawalah tas belanja sendiri untuk mengurangi penggunaan plastik sekali pakai.",
+   "eco_node": false
+  },
+  {
    "id": "titik-8",
-   "no": "8",
+   "no": "10",
    "name": "Klenteng",
    "kind": "H",
    "pos": [
@@ -262,7 +318,7 @@ export const D = {
   },
   {
    "id": "titik-9",
-   "no": "9",
+   "no": "11",
    "name": "SMPN 1 Tanjung Pura",
    "kind": "H",
    "pos": [
@@ -293,7 +349,7 @@ export const D = {
   },
   {
    "id": "titik-10",
-   "no": "10",
+   "no": "12",
    "name": "RS Umum Tanjung Pura",
    "kind": "H",
    "pos": [
@@ -324,7 +380,7 @@ export const D = {
   },
   {
    "id": "titik-12",
-   "no": "11",
+   "no": "13",
    "name": "Rumah Datuk Amar Setia Diraja",
    "kind": "H",
    "pos": [
@@ -353,7 +409,7 @@ export const D = {
   },
   {
    "id": "titik-13",
-   "no": "12",
+   "no": "14",
    "name": "Tapak Istana Darul Aman dan Darul Salam",
    "kind": "H",
    "pos": [
@@ -386,7 +442,7 @@ export const D = {
   },
   {
    "id": "titik-14",
-   "no": "13",
+   "no": "15",
    "name": "Gedung Kerapatan (Museum Daerah Langkat)",
    "kind": "H",
    "pos": [
@@ -424,7 +480,7 @@ export const D = {
   },
   {
    "id": "titik-15",
-   "no": "14",
+   "no": "16",
    "name": "Penjara Tanjung Pura",
    "kind": "H",
    "pos": [
