@@ -819,7 +819,6 @@ if (!profile) {
               <div><h4>{CREDITS.partner.name}</h4><p>{CREDITS.partner.description}</p></div>
             </article>
           </section>
-          <p className="credit-edit-note">Data nama, NIM, dan program studi dapat diperbarui melalui berkas <code>src/credits.js</code>.</p>
           <div className="credit-developed">
             <span>Developed by</span>
             <strong>{CREDITS.developer?.name || 'Nama Pengembang'}</strong>
